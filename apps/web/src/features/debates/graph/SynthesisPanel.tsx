@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Bot, Sparkles, X } from "lucide-react";
+import { Bot, Lasso, ScrollText, X } from "lucide-react";
 import { Button } from "@heroui/react";
 import ReactMarkdown from "react-markdown";
 import type { LlmProviderDto } from "@argora/core";
@@ -133,12 +133,12 @@ function SynthesisBody({
       animate={{ x: 0 }}
       exit={{ x: "100%" }}
       transition={{ type: "spring", stiffness: 320, damping: 34 }}
-      className="fixed right-4 top-20 z-50 flex h-[calc(100dvh-6rem)] w-[420px] flex-col overflow-hidden rounded-3xl border border-default-100 bg-white/95 shadow-2xl backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95"
+      className="fixed left-4 right-4 top-20 z-50 flex h-[calc(100dvh-6rem)] flex-col sm:left-auto sm:w-[420px] overflow-hidden rounded-3xl border border-default-100 bg-white/95 shadow-2xl backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95"
     >
       <header className="flex items-start justify-between gap-3 border-b border-default-100 px-5 py-4 dark:border-zinc-800">
         <div>
           <div className="flex items-center gap-2 text-xs font-medium text-violet-700 dark:text-violet-300">
-            <Sparkles size={12} />
+            {mode === "full" ? <ScrollText size={12} /> : <Lasso size={12} />}
             <span>
               {mode === "full"
                 ? ui.debates.ai.synthesisFullTitle
@@ -174,8 +174,8 @@ function SynthesisBody({
             className={
               "rounded-2xl border border-violet-100 bg-violet-50/50 px-4 py-4 text-sm leading-relaxed text-default-800 dark:border-violet-900/40 dark:bg-violet-950/30 dark:text-zinc-200 " +
               "[&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 " +
-              "[&_h3]:mt-4 [&_h3:first-child]:mt-0 [&_h3]:mb-1.5 [&_h3]:text-[11px] [&_h3]:font-bold " +
-              "[&_h3]:uppercase [&_h3]:tracking-wide [&_h3]:text-violet-700 dark:[&_h3]:text-violet-300 " +
+              "[&_h3]:mt-4 [&_h3:first-child]:mt-0 [&_h3]:mb-1.5 [&_h3]:text-sm [&_h3]:font-semibold " +
+              "[&_h3]:text-violet-700 dark:[&_h3]:text-violet-300 " +
               "[&_strong]:font-semibold [&_strong]:text-default-900 " +
               "[&_em]:italic " +
               "[&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 " +
@@ -225,12 +225,14 @@ function SynthesisBody({
             isDisabled={loading || providers.length === 0}
             className="w-full gap-2"
           >
-            <Sparkles size={14} />
+            {mode === "full" ? <ScrollText size={14} /> : <Lasso size={14} />}
             <span className="truncate">
               {loading ? (
                 <RotatingPhrase
                   phrases={ui.debates.ai.synthesisLoadingPhrases}
                 />
+              ) : mode === "full" ? (
+                ui.debates.ai.summarizeAll
               ) : (
                 ui.debates.ai.synthesisStart
               )}

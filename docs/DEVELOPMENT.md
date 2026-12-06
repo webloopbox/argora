@@ -54,7 +54,7 @@ every table on first boot. No migration step.
 | `WEB_ORIGIN` | yes | CORS origin for the Vite dev server. |
 | `PORT` | no | API port, defaults to 3000. |
 | `IBM_CLOUD_API_KEY`, `WATSONX_PROJECT_ID`, `WATSONX_URL` | no | Enables the three watsonx.ai models and the Granite embedding provider. |
-| `TOGETHER_API_KEY` | no | Enables the three together.ai serverless models. |
+| `TOGETHER_API_KEY` | no | Enables the four together.ai serverless models. |
 | `GEMINI_API_KEY` | no | Enables Gemini generation and the Gemini embedding provider. |
 | `EMBEDDING_PROVIDER` | no | `watsonx`, `gemini` or `local`. Unset, it prefers Gemini, then watsonx, then `local`. A named vendor whose credentials are missing also falls back to `local`, with a warning - the stored vectors are then from another model and need a re-embed. |
 | `WATSONX_EMBEDDING_MODEL_ID` | no | Overrides the default `ibm/granite-embedding-278m-multilingual`. |

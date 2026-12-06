@@ -14,7 +14,7 @@ import {
   TextField,
 } from "@heroui/react";
 import { motion } from "framer-motion";
-import { ArrowLeft, Lock, Sparkles, Users } from "lucide-react";
+import { ArrowLeft, Lock, Users } from "lucide-react";
 import type { CreateDebateDto, GroupDetailDto } from "@argora/core";
 import { DebateLanguage, DebateVisibility } from "@argora/core";
 import { createDebate } from "../../api/debates.api";
@@ -160,10 +160,6 @@ export function CreateDebatePage() {
         className="rounded-3xl border border-default-100 bg-white/80 p-6 shadow-sm backdrop-blur sm:p-8 dark:border-zinc-800 dark:bg-zinc-900/80"
       >
         <header className="space-y-2">
-          <span className="inline-flex items-center gap-2 rounded-full border border-default-200 bg-default-50 px-3 py-1 text-xs font-medium text-violet-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-violet-300">
-            <Sparkles size={12} />
-            {ui.dashboard.heroEyebrow}
-          </span>
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl dark:text-zinc-100">
             {ui.debates.create.title}
           </h1>

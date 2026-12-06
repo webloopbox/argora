@@ -10,7 +10,8 @@ import {
   Lasso,
   Lock,
   MessageSquareQuote,
-  Sparkles,
+  Globe,
+  ScrollText,
   ThumbsDown,
   ThumbsUp,
   X,
@@ -386,13 +387,12 @@ function FloatingThesisCard({
                   : "border border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-700/40 dark:bg-violet-900/30 dark:text-violet-300"
               }`}
             >
-              {isPrivate ? <Lock size={9} /> : <Sparkles size={9} />}
+              {isPrivate ? <Lock size={9} /> : <Globe size={9} />}
               {isPrivate
                 ? ui.debates.detail.privateBadge
                 : ui.debates.detail.publicBadge}
             </span>
-            <span className="text-default-400 dark:text-zinc-600">·</span>
-            <span className="text-default-500 dark:text-zinc-400">
+            <span className="ml-1 text-default-500 dark:text-zinc-400">
               {formatDate(debate.createdAt, lang)}
             </span>
           </div>
@@ -451,7 +451,7 @@ function FloatingThesisCard({
                   {debate.author.displayName}
                 </span>
               </div>
-              <span className="text-default-300 dark:text-zinc-600">·</span>
+              <span className="w-1" aria-hidden />
               <span className="inline-flex items-center gap-1 font-medium text-pro-700 dark:text-pro-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-pro-500" />
                 {debate.proCount}
@@ -473,10 +473,7 @@ function FloatingThesisCard({
                   onClick={onSummarizeAll}
                   className="group inline-flex items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50/80 px-3 py-1.5 text-xs font-medium text-violet-700 transition-all hover:border-violet-300 hover:bg-violet-100 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 active:scale-[0.97] dark:border-violet-700/40 dark:bg-violet-900/30 dark:text-violet-300 dark:hover:border-violet-600/60 dark:hover:bg-violet-900/50"
                 >
-                  <Sparkles
-                    size={12}
-                    className="transition-transform group-hover:scale-110"
-                  />
+                  <ScrollText size={12} />
                   {ui.debates.ai.summarizeAll}
                 </button>
               </div>
@@ -532,7 +529,7 @@ function FloatingActionToolbar({
             transition={{ duration: 0.2 }}
             className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-600 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm backdrop-blur transition-colors hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
           >
-            <Sparkles size={11} />
+            <Lasso size={11} />
             {ui.debates.ai.synthesizeButton} ({lassoIds.length})
           </motion.button>
         ) : null}
@@ -615,10 +612,7 @@ function FloatingEmptyHint({
       transition={{ duration: 0.35, delay: 0.2, ease: "easeOut" }}
       className="pointer-events-auto absolute bottom-24 left-1/2 z-20 w-[min(380px,calc(100vw-2rem))] -translate-x-1/2 rounded-3xl border border-default-100 bg-white/95 px-5 py-4 text-center shadow-xl backdrop-blur-xl dark:border-zinc-800 dark:bg-zinc-900/95"
     >
-      <div className="mx-auto grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-indigo-500/15 to-fuchsia-500/15 text-violet-700">
-        <Sparkles size={16} />
-      </div>
-      <h2 className="mt-2 text-sm font-semibold tracking-tight text-default-900 dark:text-zinc-100">
+      <h2 className="text-sm font-semibold tracking-tight text-default-900 dark:text-zinc-100">
         {ui.debates.detail.graphEmptyTitle}
       </h2>
       <p className="mt-1 text-xs text-default-500 dark:text-zinc-400">
@@ -648,10 +642,7 @@ interface EmptyViewProps {
 function EmptyView({ title, body, onBack }: EmptyViewProps) {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col items-center px-4 py-20 text-center sm:px-6">
-      <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-indigo-500/15 to-fuchsia-500/15 text-violet-700">
-        <Sparkles size={22} />
-      </div>
-      <h1 className="mt-4 text-2xl font-semibold tracking-tight">{title}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
       <p className="mt-2 text-sm text-default-500">{body}</p>
       <Button variant="primary" size="lg" onPress={onBack} className="mt-6">
         {ui.debates.detail.backToFeed}

@@ -1,5 +1,5 @@
 import { Button } from "@heroui/react";
-import { ArrowRight, Eye } from "lucide-react";
+import { Eye } from "lucide-react";
 import { motion } from "framer-motion";
 import type { DebatePreviewDto } from "@argora/core";
 import { ui } from "../../texts/ui";
@@ -28,7 +28,7 @@ export function DebateCard({ debate, canParticipate, onOpen }: DebateCardProps) 
       }}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-default-100 bg-white/80 p-5 shadow-sm backdrop-blur transition-shadow hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/80"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-default-100 bg-white/80 p-4 shadow-sm sm:p-5 backdrop-blur transition-shadow hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/80"
     >
       <div
         aria-hidden
@@ -42,22 +42,21 @@ export function DebateCard({ debate, canParticipate, onOpen }: DebateCardProps) 
         <span className="font-medium text-default-700 dark:text-zinc-200">
           {debate.author.displayName}
         </span>
-        <span>·</span>
-        <span>{formatRelative(debate.createdAt, lang)}</span>
+        <span className="ml-1">{formatRelative(debate.createdAt, lang)}</span>
       </div>
 
       <h3 className="mt-3 text-base font-semibold leading-snug text-default-900 sm:text-lg dark:text-zinc-100">
         {debate.thesis}
       </h3>
 
-      <div className="mt-4 space-y-2">
+      <div className="mt-3 space-y-2 sm:mt-4">
         <div className="flex items-center justify-between text-xs">
           <span className="inline-flex items-center gap-1.5 font-medium text-pro-700">
             <span className="h-2 w-2 rounded-full bg-pro-500" />
-            {ui.sides.pro} · {debate.proCount}
+            {ui.sides.pro} <span className="tabular-nums">{debate.proCount}</span>
           </span>
           <span className="inline-flex items-center gap-1.5 font-medium text-against-700">
-            {ui.sides.against} · {debate.againstCount}
+            {ui.sides.against} <span className="tabular-nums">{debate.againstCount}</span>
             <span className="h-2 w-2 rounded-full bg-against-500" />
           </span>
         </div>
@@ -73,7 +72,7 @@ export function DebateCard({ debate, canParticipate, onOpen }: DebateCardProps) 
         </div>
       </div>
 
-      <div className="mt-auto flex items-center justify-end pt-5">
+      <div className="mt-auto flex items-center justify-end pt-4 sm:pt-5">
         <Button
           size="sm"
           variant={canParticipate ? "primary" : "outline"}
@@ -82,12 +81,10 @@ export function DebateCard({ debate, canParticipate, onOpen }: DebateCardProps) 
           {isOwner ? (
             <>
               {ui.dashboard.cardManage}
-              <ArrowRight size={14} />
             </>
           ) : canParticipate ? (
             <>
               {ui.dashboard.cardOpenParticipate}
-              <ArrowRight size={14} />
             </>
           ) : (
             <>

@@ -1,6 +1,6 @@
 import { Handle, Position } from "@xyflow/react";
 import type { NodeProps } from "@xyflow/react";
-import { MessageSquareQuote, Sparkles } from "lucide-react";
+import { MessageSquareQuote } from "lucide-react";
 import type { ThesisNodeData } from "./useDebateGraph";
 import { ui } from "../../../texts/ui";
 
@@ -19,10 +19,8 @@ export function ThesisNode({
     >
       <div className="flex items-center gap-2 text-xs">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-500/15 to-fuchsia-500/15 px-2.5 py-1 font-medium text-violet-700 dark:text-violet-300">
-          <Sparkles size={12} />
           {ui.debates.graph.thesisBadge}
         </span>
-        <span className="text-default-400 dark:text-zinc-600">·</span>
         <span className="text-default-500 dark:text-zinc-400">{data.authorName}</span>
       </div>
       <p className="mt-3 text-base font-semibold leading-snug text-default-900 dark:text-zinc-100">
@@ -31,11 +29,11 @@ export function ThesisNode({
       <div className="mt-4 flex items-center gap-3 text-xs">
         <span className="inline-flex items-center gap-1.5 font-medium text-pro-700 dark:text-pro-300">
           <span className="h-2 w-2 rounded-full bg-pro-500" />
-          {ui.sides.pro} · {data.proCount}
+          {ui.sides.pro} <span className="tabular-nums">{data.proCount}</span>
         </span>
         <span className="inline-flex items-center gap-1.5 font-medium text-against-700 dark:text-against-300">
           <span className="h-2 w-2 rounded-full bg-against-500" />
-          {ui.sides.against} · {data.againstCount}
+          {ui.sides.against} <span className="tabular-nums">{data.againstCount}</span>
         </span>
         <span className="inline-flex items-center gap-1.5 text-default-500 dark:text-zinc-400">
           <MessageSquareQuote size={12} />

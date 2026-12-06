@@ -163,7 +163,7 @@ function InvitationRow({
             <Mail size={18} />
           </span>
           <div className="min-w-0">
-            <p className="text-xs uppercase tracking-wider text-default-500 dark:text-zinc-400">
+            <p className="text-xs text-default-500 dark:text-zinc-400">
               {ui.invitations.fromEyebrow}
             </p>
             <p className="mt-0.5 truncate text-base font-semibold tracking-tight text-default-900 dark:text-zinc-100">

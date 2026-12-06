@@ -445,9 +445,9 @@ const pl: UiDict = {
     heroTitle: "Debatuj, argumentuj, zmieniaj zdania.",
     heroTitleAccent: "zmieniaj zdania.",
     heroSubtitle:
-      "Otwarta przestrzeń do głośnego myślenia. Dołącz do rozmowy albo rozpocznij własną.",
+      "Postaw tezę albo dołącz do cudzej. Na grafie zobaczysz, które argumenty zbierają najwięcej głosów.",
     startDebate: "Rozpocznij dyskusję",
-    browseFeed: "Przeglądaj feed",
+    browseFeed: "Przeglądaj dyskusje",
     guestBanner:
       "Przeglądasz jako gość. Możesz czytać każdą publiczną dyskusję, ale dodawanie argumentów wymaga zalogowania.",
     stats: {
@@ -469,7 +469,7 @@ const pl: UiDict = {
     loadFailed: "Nie udało się wczytać dyskusji. Spróbuj odświeżyć stronę.",
     emptyTitle: "Brak publicznych dyskusji",
     emptyBody:
-      "Bądź pierwszą osobą, która rozpocznie debatę widoczną dla całej społeczności.",
+      "Postaw pierwszą tezę, a pojawi się tutaj.",
     emptyCta: "Rozpocznij pierwszą dyskusję",
   },
   sides: {
@@ -525,7 +525,7 @@ const pl: UiDict = {
       graphLoadFailed: "Nie udało się wczytać argumentów.",
       graphEmptyTitle: "Drzewo argumentów jest puste",
       graphEmptyBody:
-        "Rozpocznij debatę - dodaj pierwszy argument Za lub Przeciw tezie.",
+        "Dodaj pierwszy argument za tezą albo przeciw niej.",
       loading: "Wczytuję dyskusję…",
       notFoundTitle: "Nie znaleziono dyskusji",
       notFoundBody:
@@ -839,9 +839,9 @@ const en: UiDict = {
     heroTitle: "Debate, argue, change minds.",
     heroTitleAccent: "change minds.",
     heroSubtitle:
-      "An open space for thinking out loud. Join a conversation or start your own.",
+      "Post a thesis or join someone else's. The graph shows which arguments draw the most votes.",
     startDebate: "Start a debate",
-    browseFeed: "Browse feed",
+    browseFeed: "Browse debates",
     guestBanner:
       "You're browsing as a guest. You can read any public debate, but adding arguments requires signing in.",
     stats: {
@@ -863,7 +863,7 @@ const en: UiDict = {
     loadFailed: "Failed to load debates. Try refreshing the page.",
     emptyTitle: "No public debates yet",
     emptyBody:
-      "Be the first to start a debate visible to the entire community.",
+      "Post the first thesis and it will show up here.",
     emptyCta: "Start the first debate",
   },
   sides: {
@@ -919,7 +919,7 @@ const en: UiDict = {
       graphLoadFailed: "Failed to load arguments.",
       graphEmptyTitle: "The argument tree is empty",
       graphEmptyBody:
-        "Start the debate — add the first For or Against argument to the thesis.",
+        "Add the first argument for or against the thesis.",
       loading: "Loading debate…",
       notFoundTitle: "Debate not found",
       notFoundBody:

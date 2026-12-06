@@ -57,18 +57,18 @@ export function StatsStrip() {
   return (
     <section
       aria-label={ui.dashboard.heroEyebrow}
-      className="mx-auto w-full max-w-7xl px-4 sm:px-6"
+      className="mx-auto mt-4 w-full max-w-7xl px-4 sm:mt-2 sm:px-6"
     >
-      <div className="grid grid-cols-2 gap-3 rounded-3xl border border-default-100 bg-white/70 p-3 shadow-sm backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/70 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-1 rounded-3xl border border-default-100 bg-white/70 p-2 shadow-sm sm:gap-3 sm:p-3 backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/70 md:grid-cols-4">
         {entries.map((entry, idx) => (
           <motion.div
             key={entry.label}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.05 * idx, ease: "easeOut" }}
-            className="flex items-center gap-3 rounded-2xl px-3 py-2"
+            className="flex items-center gap-2.5 rounded-2xl px-2 py-2 sm:gap-3 sm:px-3"
           >
-            <div className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-indigo-500/10 to-fuchsia-500/10 text-violet-700 dark:text-violet-300">
+            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-xl sm:h-10 sm:w-10 bg-gradient-to-br from-indigo-500/10 to-fuchsia-500/10 text-violet-700 dark:text-violet-300">
               <entry.icon size={18} />
             </div>
             <div>

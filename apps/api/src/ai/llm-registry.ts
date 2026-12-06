@@ -51,13 +51,22 @@ export class LlmRegistry {
     }
 
     // together.ai stands in for the Watsonx-hosted comparison set above
-    // while the IBM Cloud account is unreachable. Not the same three
-    // vendors (Mistral and IBM aren't on Together's serverless catalog) -
-    // this is a different genuinely-cross-vendor trio picked from what
-    // Together actually serves. The "-Free" Llama id looks tempting but is
-    // dedicated-endpoint only (HTTP 400 model_not_available on the
-    // serverless chat-completions route); these three are the real
-    // pay-per-token serverless models, billed against the prepaid balance.
+    // while the IBM Cloud account is unreachable: four models from four
+    // vendors, picked from what Together serves serverless.
+    //
+    // Together moves models off the serverless route without notice. The
+    // previous trio (Llama 3.3 70B Turbo, DeepSeek V4 Flash 0731, Gemma 4
+    // 31B) started failing with model_not_available / endpoint_not_configured,
+    // which the API surfaces only as a generic 503. We re-probed this set on
+    // 2026-12-06 against the real Polish prompts and token limits of all
+    // three calls (generate, classifySide, synthesize); each answered every
+    // run. A 6-argument synthesis passed for all four, but on a full
+    // 22-argument debate GLM 5.3 reasoned until the budget ran out and
+    // returned nothing, which is why TogetherProvider.synthesize asks for a
+    // low reasoning effort. Models that need `stream: true` (current Qwen)
+    // are out because this provider does not stream. We dropped several
+    // otherwise-working models for returning empty content on classifySide
+    // or for 25-30 s syntheses. Re-probe before relying on the list.
     const togetherKey = config.get<string>('TOGETHER_API_KEY');
     if (togetherKey) {
       const TOGETHER_MODELS: {
@@ -66,19 +75,24 @@ export class LlmRegistry {
         vendor: string;
       }[] = [
         {
-          modelId: 'meta-llama/Llama-3.3-70B-Instruct-Turbo',
-          name: 'Meta Llama 3.3 (Together)',
-          vendor: 'meta',
-        },
-        {
-          modelId: 'deepseek-ai/DeepSeek-V4-Flash-0731',
-          name: 'DeepSeek V4 Flash (Together)',
+          modelId: 'deepseek-ai/DeepSeek-V4.1-Flash',
+          name: 'DeepSeek V4.1 Flash (Together)',
           vendor: 'deepseek',
         },
         {
-          modelId: 'google/gemma-4-31B-it',
-          name: 'Gemma 4 31B (Together)',
-          vendor: 'google',
+          modelId: 'openai/gpt-oss-120b',
+          name: 'OpenAI gpt-oss 120B (Together)',
+          vendor: 'openai',
+        },
+        {
+          modelId: 'nvidia/NVIDIA-Nemotron-3.5-Super-VL',
+          name: 'NVIDIA Nemotron 3.5 Super (Together)',
+          vendor: 'nvidia',
+        },
+        {
+          modelId: 'zai-org/GLM-5.3',
+          name: 'GLM 5.3 (Together)',
+          vendor: 'zhipu',
         },
       ];
 

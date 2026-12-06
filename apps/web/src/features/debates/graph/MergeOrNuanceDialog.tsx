@@ -94,7 +94,7 @@ export function MergeOrNuanceDialog({
 
           <div className="grid grid-cols-2 gap-3 p-5">
             <div className="flex flex-col gap-1.5">
-              <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-default-500">
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-default-500">
                 <SideIcon size={10} className={sideColor} />
                 {ui.debates.ai.duplicateOriginalLabel}
               </span>
@@ -109,7 +109,7 @@ export function MergeOrNuanceDialog({
               </span>
             </div>
             <div className="flex flex-col gap-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-default-500">
+              <span className="text-xs font-semibold text-default-500">
                 {ui.debates.ai.duplicateNewLabel}
               </span>
               <div className="flex-1 rounded-2xl border border-default-200 dark:border-default-100 bg-default-50 dark:bg-default-100/50 p-3 text-xs leading-snug text-default-800">

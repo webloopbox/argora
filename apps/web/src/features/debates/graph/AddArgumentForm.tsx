@@ -16,7 +16,7 @@ import {
   Bot,
   ChevronDown,
   CornerUpRight,
-  Sparkles,
+  PenLine,
   ThumbsDown,
   ThumbsUp,
 } from "lucide-react";
@@ -385,7 +385,7 @@ export function AddArgumentForm({
                   disabled={generating || !modelId}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700 transition-colors hover:bg-violet-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-violet-700 dark:bg-violet-900/30 dark:text-violet-300 dark:hover:bg-violet-900/50"
                 >
-                  <Sparkles size={11} />
+                  <PenLine size={11} />
                   {generating
                     ? ui.debates.argumentForm.aiGenerating
                     : ui.debates.argumentForm.aiGenerateButton}

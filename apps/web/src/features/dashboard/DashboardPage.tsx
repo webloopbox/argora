@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@heroui/react";
 import { motion } from "framer-motion";
-import { PlusCircle, Sparkles } from "lucide-react";
+import { PlusCircle } from "lucide-react";
 import type { DebatePreviewDto } from "@argora/core";
 import { listPublicDebates } from "../../api/debates.api";
 import { useAuth } from "../../app-config/auth-context";
@@ -77,7 +77,7 @@ export function DashboardPage() {
       <StatsStrip />
 
       {!isAuthenticated && (
-        <div className="mx-auto mt-8 w-full max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto mt-6 w-full max-w-7xl px-4 sm:mt-8 sm:px-6">
           <div className="rounded-2xl border border-amber-200/60 bg-amber-50/60 px-4 py-3 text-sm text-amber-900 backdrop-blur dark:border-amber-700/40 dark:bg-amber-900/20 dark:text-amber-100">
             {ui.dashboard.guestBanner}
           </div>
@@ -86,9 +86,9 @@ export function DashboardPage() {
 
       <section
         id="debates-grid"
-        className="mx-auto mt-8 w-full max-w-7xl scroll-mt-20 px-4 sm:px-6"
+        className="mx-auto mt-6 w-full max-w-7xl scroll-mt-20 px-4 sm:mt-8 sm:px-6"
       >
-        <div className="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+        <div className="mb-4 flex flex-col items-start justify-between gap-3 sm:mb-5 sm:flex-row sm:items-center">
           <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
             {ui.dashboard.heroEyebrow}
           </h2>
@@ -115,7 +115,7 @@ export function DashboardPage() {
             variants={gridVariants}
             initial="hidden"
             animate="visible"
-            className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3"
           >
             {sortedDebates.map((debate) => (
               <DebateCard
@@ -160,9 +160,6 @@ function DashboardEmpty({
 }: DashboardEmptyProps) {
   return (
     <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed border-default-200 bg-white/60 px-6 py-16 text-center dark:border-zinc-700 dark:bg-zinc-900/60">
-      <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-indigo-500/15 to-fuchsia-500/15 text-violet-700">
-        <Sparkles size={22} />
-      </div>
       <h3 className="text-lg font-semibold tracking-tight dark:text-zinc-100">
         {ui.dashboard.emptyTitle}
       </h3>

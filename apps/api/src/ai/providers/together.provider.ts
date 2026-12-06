@@ -34,7 +34,11 @@ export class TogetherProvider implements LlmProvider {
     return { id: this.modelId, name: this.displayName, vendor: this.vendor };
   }
 
-  private async chat(prompt: string, maxTokens: number): Promise<string> {
+  private async chat(
+    prompt: string,
+    maxTokens: number,
+    reasoningEffort?: 'low',
+  ): Promise<string> {
     const res = await fetch(API_URL, {
       method: 'POST',
       headers: {
@@ -45,6 +49,7 @@ export class TogetherProvider implements LlmProvider {
         model: this.modelId,
         messages: [{ role: 'user', content: prompt }],
         max_tokens: maxTokens,
+        ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
       }),
     });
 
@@ -67,8 +72,16 @@ export class TogetherProvider implements LlmProvider {
     return this.chat(buildGeneratePrompt(input), GENERATE_MAX_TOKENS);
   }
 
+  // Every model in the Together registry reasons before it answers, and on a
+  // whole-debate synthesis that hidden reasoning can consume the entire
+  // budget: GLM 5.3 spent all 16384 tokens thinking and returned empty
+  // content (finish_reason=length) on a 22-argument debate. A low effort keeps
+  // the reasoning short (79-3400 tokens instead of 3-16k on the same prompt).
+  // With it, all four registered models returned a complete report in 11-19 s.
+  // Generation and side classification keep the default effort: they fit
+  // their budgets, and the side check benefits from the extra thought.
   synthesize(input: SynthesizeInput): Promise<string> {
-    return this.chat(buildSynthesisPrompt(input), SYNTHESIS_MAX_TOKENS);
+    return this.chat(buildSynthesisPrompt(input), SYNTHESIS_MAX_TOKENS, 'low');
   }
 
   async classifySide(

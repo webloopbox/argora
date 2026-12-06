@@ -101,7 +101,7 @@ export function SideMismatchDialog({
           <div className="p-5 space-y-4">
             {/* Argument preview */}
             <div className="flex flex-col gap-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-wide text-default-500">
+              <span className="text-xs font-semibold text-default-500">
                 {ui.debates.ai.sideMismatchYourContent}
               </span>
               <div className="rounded-2xl border border-default-200 bg-default-50 dark:border-zinc-700 dark:bg-zinc-800/60 p-3 text-xs leading-snug text-default-800 dark:text-zinc-200">
@@ -112,7 +112,7 @@ export function SideMismatchDialog({
             {/* Side comparison */}
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wide text-default-400">
+                <span className="text-xs font-semibold text-default-400">
                   {ui.debates.ai.sideMismatchSelectedLabel}
                 </span>
                 <div className="flex items-center gap-1.5 rounded-xl border border-default-200 bg-default-50/60 dark:border-zinc-700 dark:bg-zinc-800/40 px-3 py-2 text-xs font-medium text-default-700 dark:text-zinc-300">
@@ -125,7 +125,7 @@ export function SideMismatchDialog({
                 </div>
               </div>
               <div className="flex flex-col gap-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wide text-default-400">
+                <span className="text-xs font-semibold text-default-400">
                   {ui.debates.ai.sideMismatchSuggestedLabel}
                 </span>
                 <div
