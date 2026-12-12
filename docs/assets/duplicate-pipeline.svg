@@ -49,8 +49,8 @@
 <path d="M319 195.0 H335" class="ln" stroke-width="1.5" marker-end="url(#arr)" fill="none"/>
 <rect x="338" y="136" width="260" height="118" rx="12" class="card" stroke-width="1"/>
 <text x="358" y="172" class="t1" font-size="17" font-weight="600" text-anchor="start">Text becomes a vector</text>
-<text x="358" y="202" class="t2" font-size="14" font-weight="400" text-anchor="start">384 floats, multilingual.</text>
-<text x="358" y="222" class="t2" font-size="14" font-weight="400" text-anchor="start">Vendor down: the gate passes.</text>
+<text x="358" y="202" class="t2" font-size="14" font-weight="400" text-anchor="start">384 floats, multilingual. If the</text>
+<text x="358" y="222" class="t2" font-size="14" font-weight="400" text-anchor="start">vendor fails, the argument passes.</text>
 <path d="M601 195.0 H617" class="ln" stroke-width="1.5" marker-end="url(#arr)" fill="none"/>
 <rect x="620" y="136" width="260" height="118" rx="12" class="card" stroke-width="1"/>
 <text x="640" y="172" class="t1" font-size="17" font-weight="600" text-anchor="start">Candidates, in SQL</text>
@@ -59,15 +59,15 @@
 <path d="M883 195.0 H899" class="ln" stroke-width="1.5" marker-end="url(#arr)" fill="none"/>
 <rect x="902" y="136" width="260" height="118" rx="12" class="card" stroke-width="1"/>
 <text x="922" y="172" class="t1" font-size="17" font-weight="600" text-anchor="start">Closest match</text>
-<text x="922" y="202" class="t2" font-size="14" font-weight="400" text-anchor="start">Highest cosine, against the</text>
-<text x="922" y="222" class="t2" font-size="14" font-weight="400" text-anchor="start">provider&#x27;s own threshold.</text>
+<text x="922" y="202" class="t2" font-size="14" font-weight="400" text-anchor="start">The best score is compared with</text>
+<text x="922" y="222" class="t2" font-size="14" font-weight="400" text-anchor="start">the provider&#x27;s own threshold.</text>
 <path d="M1032.0 254 V294 H256 V332" class="ln" stroke-width="1.5" marker-end="url(#arr)" fill="none"/>
 <path d="M1032.0 254 V332" class="sbl" stroke-width="1.8" marker-end="url(#arrb)" fill="none"/>
 <text x="270" y="286" class="t3" font-size="14" font-weight="400" text-anchor="start">below the threshold</text>
 <text x="1044.0" y="286" class="bl" font-size="14" font-weight="600" text-anchor="start">at or above</text>
 <rect x="96" y="336" width="330" height="104" rx="12" class="card" stroke-width="1"/>
 <text x="116" y="372" class="t1" font-size="17" font-weight="600" text-anchor="start">Saved</text>
-<text x="116" y="400" class="t2" font-size="14" font-weight="400" text-anchor="start">Stored as a new argument; its embedding</text>
+<text x="116" y="400" class="t2" font-size="14" font-weight="400" text-anchor="start">Stored as a new argument. Its embedding</text>
 <text x="116" y="420" class="t2" font-size="14" font-weight="400" text-anchor="start">is computed after the response.</text>
 <rect x="704" y="336" width="480" height="104" rx="12" class="tbl" stroke-width="1"/>
 <text x="724" y="372" class="t1" font-size="17" font-weight="600" text-anchor="start">The author decides, in a dialog</text>

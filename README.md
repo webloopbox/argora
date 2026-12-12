@@ -24,7 +24,7 @@
 
 A comment thread is a **timeline**. It rewards whoever posts most often and most loudly, it forgets what was already said, and after two hundred replies nobody can tell you what the disagreement actually is.
 
-Argora replaces the timeline with a **tree**. Every claim is attached to the claim it answers, so the shape of the discussion means something: a deep branch shows where the disagreement is sharpest, and a claim with no replies marks an objection nobody answered. Three AI features are built on that structure: semantic de-duplication, synthesis of a selected region, and context-aware generation.
+Argora replaces the timeline with a **tree**. Every claim is attached to the claim it answers, so the shape of the discussion means something: a deep branch shows where the disagreement is sharpest, and an objection with no replies is one that nobody has answered yet. Three AI features are built on that structure: semantic de-duplication, synthesis of a selected region, and context-aware generation.
 
 > Built as the practical part of an MSc thesis, and presented at the **IBM Innovation Project - Country Challenge 2026**. <br>A [video walkthrough](https://youtu.be/5mUwM-8Z3Ak) shows the running application end to end.
 
@@ -42,7 +42,7 @@ Argora replaces the timeline with a **tree**. Every claim is attached to the cla
 <td width="50%"><img src="docs/assets/screens/02-duplicate-gate.webp" alt="Writing an argument that restates an existing one, and the gate catching it before it is saved: the two texts side by side, with the choice to merge or add as a nuance"></td>
 </tr>
 <tr>
-<td><b>Drafting with a model.</b> Pick a side, pick a vendor, and the generated text appears in the field as a proposal - nothing is published until a person accepts it.</td>
+<td><b>Drafting with a model.</b> Pick a side and a model, and the generated text appears in the field as a proposal. Nothing is published until a person sends it.</td>
 <td><b>Duplicate gate.</b> A near-identical claim is caught before it is saved, and the author decides what happens next.</td>
 </tr>
 </table>
@@ -53,9 +53,9 @@ Argora replaces the timeline with a **tree**. Every claim is attached to the cla
 
 ### 1. Semantic de-duplication
 
-Two people routinely submit the same claim in different words, and keyword matching cannot catch it: _"commuting eats hours of my week"_ and _"remote work gives people their time back"_ share no words and mean the same thing.
+Two people routinely submit the same claim in different words, and keyword matching cannot catch it: _"commuting eats hours of my week"_ and _"remote work gives people their time back"_ share no words, yet they make the same point.
 
-Every argument is converted into a vector by a multilingual model, and similarity is measured as the **cosine of the angle** between two vectors. The length of a vector reflects how long the text is, not what it means, so the formula divides that length out.
+A multilingual model turns every argument into a vector, and similarity is the **cosine of the angle** between two vectors. The meaning lies in the direction of a vector, so the formula ignores its length.
 
 <p align="center">
   <img src="docs/assets/cosine-similarity.svg" alt="Cosine similarity between two argument embeddings and the duplicate threshold that separates a restatement from a distinct claim" width="100%">
@@ -86,7 +86,7 @@ The threshold belongs to the embedding model, not to the subject being debated, 
 
 Gemini scores unrelated arguments around 0.618 and the small local model around 0.834. The local model therefore leaves much less of the range for real duplicates, which is why its threshold is higher.
 
-Each threshold is set from the last column, not from the per-pair rate. The gate compares a new argument against every candidate and keeps the **highest** score, so the rate measured per submission is several times higher than the rate measured per pair. These thresholds cannot be swapped: using Gemini's 0.80 with the local model falsely flags all **153 of 153** submissions. Each provider therefore has its own default threshold, and `DUPLICATE_THRESHOLD` only overrides it during testing.
+The thresholds were chosen by the last column, the share of submissions flagged by mistake, and not by how often a single pair of arguments scores too high. The gate compares a new argument with every candidate and keeps the **highest** score. A submission therefore gets many chances to cross the threshold, and it is flagged several times more often than any single pair. These thresholds cannot be swapped: using Gemini's 0.80 with the local model falsely flags all **153 of 153** submissions. Each provider therefore has its own default threshold, and `DUPLICATE_THRESHOLD` only overrides it during testing.
 
 The local model is what keeps the gate working after a fresh clone with an empty `.env`: it runs inside the API process through ONNX Runtime and needs no API key. `scripts/eval-duplicate-detection.mjs` re-runs the evaluation on the labelled set and reports both models.
 
@@ -98,7 +98,7 @@ Beyond the formula:
 
 - **The comparison set is narrowed in SQL**, so the database returns only the rows that can match, instead of the API loading every argument and filtering them in JavaScript. A row qualifies if it is in the same debate, on the same stored side, and already has an embedding. The parent of the new argument is excluded, because a reply repeats the wording of what it answers and would otherwise be flagged every time.
 - **A failing embedding provider must not block the user.** `EmbeddingService.embed` returns `null` when the call fails, the check reports no similarity, and the argument is saved.
-- **The gate never decides on its own.** Above the threshold the user sees both texts and chooses: _merge_ casts a vote that raises the existing argument's weight, _nuance_ publishes the new argument anyway.
+- **The gate never decides on its own.** At or above the threshold the user sees both texts and chooses: _merge_ casts a vote that raises the existing argument's weight, _nuance_ publishes the new argument anyway.
 - **Embeddings are computed after the response is sent.** Saving stays fast, and the vector is written a moment later.
 
 ### 2. Lasso context extraction
@@ -115,13 +115,13 @@ Summarising a whole debate calls the same endpoint with every id passed in. Ther
 
 ### 3. Generation, and the stance problem
 
-Generated text appears as a **proposal in the textarea**. It is marked as model output only when it really came from a model, and that mark is removed as soon as the argument is sent. Before publishing, a second model call checks the argument against the side the author picked, and offers to switch sides if the two do not match. If every provider fails, the argument is submitted anyway.
+Generated text appears as a **proposal in the textarea**. The published argument gets an AI badge only if its text came from a successful generation. Opening the assist panel is not enough, and the next argument starts without the badge. Before publishing, a second model call checks the argument against the side the author picked, and offers to switch sides if the two do not match. If every provider fails, the argument is submitted anyway.
 
 <p align="center">
-  <img src="docs/assets/effective-stance.svg" alt="Stored side is relative to the parent; the stance towards the thesis is derived by reversing it on every against link" width="100%">
+  <img src="docs/assets/effective-stance.svg" alt="Stored side is relative to the parent, and the stance towards the thesis is derived by reversing it on every against link" width="100%">
 </p>
 
-A node's stored `side` is relative to its **immediate parent**. If it is read as a label relative to the thesis instead, an objection to an objection is recorded as opposition to the thesis, which puts speakers on the side they spent the whole thread arguing against. One helper walks up the chain of parents and reverses the stance on every _against_ link. The synthesis prompt uses that helper and tells the model to treat the resulting label as binding.
+A node's stored `side` says whether it agrees with its **immediate parent**, not with the thesis. An objection to an objection is stored as _against_, yet it supports the thesis. If the synthesis took the stored value as a stance on the thesis, it would put speakers on the side they spent the whole thread arguing against. One helper therefore walks up the chain of parents and flips the stance at every _against_ link. The synthesis prompt uses that helper and tells the model to treat the resulting label as binding.
 
 ---
 
@@ -137,7 +137,7 @@ A node's stored `side` is relative to its **immediate parent**. If it is read as
 | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Contracts are defined in `@argora/core`**             | Every DTO, enum and limit is declared once and imported by both sides. The minimum and maximum argument lengths are exported constants, so the form check, the server validator and the error message cannot disagree.                                                                              |
 | **One `VisibilityGuard` for every debate-scoped route** | It resolves the debate from the route parameter, from an `:argumentId`, or from the request body, then attaches that row to the request. Services read `req.debate` instead of loading the debate and checking access again, because a rule written in two places eventually disagrees with itself. |
-| **Provider-agnostic AI layer**                          | One `LlmProvider` interface, one class per vendor. The registry creates a provider for every vendor the environment has credentials for. An empty registry is a valid state to start in, and the AI features are simply unavailable.                                                                |
+| **Provider-agnostic AI layer**                          | One `LlmProvider` interface, one class per vendor. The registry creates a provider for every vendor the environment has credentials for. With no credentials the registry stays empty, the API still starts, and the AI features are simply unavailable.                                                                |
 | **One active embedding vendor**                         | Vectors from different models cannot be compared, so the vendor is chosen once for the whole process rather than per request. Switching vendors means re-computing every stored embedding, and there is a script for that.                                                                          |
 | **Archive, never delete**                               | Every table has an `archivedOn` column. Reads go through one `activeWhere` helper, and archiving a row also archives its children inside a single transaction. The full history stays available for analysis.                                                                                       |
 | **Two partial unique indexes**                          | "One pending invitation per pair" and "one active vote per pair" are conditional constraints. A TypeORM `@Unique` cannot include a `WHERE` clause, so both are declared as partial unique `@Index` definitions on their entities and the database enforces them.                                    |
@@ -208,7 +208,7 @@ docs/assets/    Diagrams and screenshots used by this README
 - **Richer relation language** beyond pro/against: _condition_, _example with a source_, _refinement of scope_.
 - **Real-time collaboration** - several people shaping one graph at the same time.
 - **Checking factual claims** made in a debate against retrieved sources.
-- **Search using pgvector directly** - the extension is already enabled. A `vector` column has its dimension written into the column type, so moving embeddings out of `jsonb` would tie the schema to one embedding model.
+- **Search using pgvector directly** - the extension is already enabled. The dimension of a `vector` column is part of its type, so moving embeddings out of `jsonb` would tie the schema to one embedding model.
 
 ---
 

@@ -41,7 +41,7 @@
 
 <rect class="bg" x="0" y="0" width="1240" height="490" rx="16"/>
 <text x="56" y="66" class="t1" font-size="28" font-weight="600" text-anchor="start">Draw a region, summarise exactly that region</text>
-<text x="56" y="96" class="t2" font-size="16" font-weight="400" text-anchor="start">The lasso picks arguments on the canvas; the model sees those and nothing else.</text>
+<text x="56" y="96" class="t2" font-size="16" font-weight="400" text-anchor="start">The lasso picks arguments on the canvas, and the model sees only those.</text>
 <rect x="56" y="132" width="400" height="330" rx="12" class="card" stroke-width="1"/>
 <text x="76" y="164" class="t1" font-size="16" font-weight="600" text-anchor="start">Canvas</text>
 <path d="M273.0 228 V245.0 H181.0 V262" class="spro" stroke-width="1.8" fill="none"/>

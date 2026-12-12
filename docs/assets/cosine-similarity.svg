@@ -56,8 +56,8 @@
 <text x="140" y="194" class="t3" font-size="15" font-weight="600" text-anchor="end">C  unrelated</text>
 <text x="522" y="452" class="t3" font-size="13" font-weight="400" text-anchor="end">dimension i</text>
 <text x="138" y="148" class="t3" font-size="13" font-weight="400" text-anchor="end">dimension j</text>
-<text x="56" y="480" class="t3" font-size="14" font-weight="400" text-anchor="start">384 dimensions, drawn in two. Only the angle counts:</text>
-<text x="56" y="500" class="t3" font-size="14" font-weight="400" text-anchor="start">length tracks how long the text is, not what it means.</text>
+<text x="56" y="480" class="t3" font-size="14" font-weight="400" text-anchor="start">384 dimensions, drawn in two. Only the angle between</text>
+<text x="56" y="500" class="t3" font-size="14" font-weight="400" text-anchor="start">the vectors counts, not how long they are.</text>
 <rect x="600" y="128" width="584" height="112" rx="12" class="card" stroke-width="1"/>
 <text x="624" y="172" class="t1 mono" font-size="20" font-weight="400" text-anchor="start">cos θ = (A · B) / (‖A‖ ‖B‖)</text>
 <text x="624" y="210" class="bl mono" font-size="15" font-weight="400" text-anchor="start">sim(A, B) = 0.94</text>
@@ -81,13 +81,13 @@
 <text x="747.28" y="312" class="t3" font-size="14" font-weight="600" text-anchor="middle">C 0.23</text>
 <circle cx="1127.84" cy="330" r="7" class="ink"/>
 <text x="1129.84" y="312" class="t1" font-size="14" font-weight="600" text-anchor="start">A 0.94</text>
-<text x="600" y="392" class="t3" font-size="13" font-weight="400" text-anchor="start">0.91 is calibrated for the local multilingual-e5-small model; Gemini embeddings use 0.80.</text>
+<text x="600" y="392" class="t3" font-size="13" font-weight="400" text-anchor="start">0.91 is calibrated for the local multilingual-e5-small model. Gemini embeddings use 0.80.</text>
 <rect x="600" y="420" width="284" height="96" rx="12" class="card" stroke-width="1"/>
 <text x="620" y="450" class="t1" font-size="16" font-weight="600" text-anchor="start">Below the threshold</text>
 <text x="620" y="476" class="t2" font-size="14" font-weight="400" text-anchor="start">Saved as a new node: the graph</text>
 <text x="620" y="496" class="t2" font-size="14" font-weight="400" text-anchor="start">gains a genuinely new claim.</text>
 <rect x="900" y="420" width="284" height="96" rx="12" class="tbl" stroke-width="1"/>
 <text x="920" y="450" class="t1" font-size="16" font-weight="600" text-anchor="start">At or above it</text>
-<text x="920" y="476" class="t2" font-size="14" font-weight="400" text-anchor="start">The author chooses: merge into a</text>
-<text x="920" y="496" class="t2" font-size="14" font-weight="400" text-anchor="start">vote, or publish it as a nuance.</text>
+<text x="920" y="476" class="t2" font-size="14" font-weight="400" text-anchor="start">The author votes for the existing</text>
+<text x="920" y="496" class="t2" font-size="14" font-weight="400" text-anchor="start">argument or publishes a nuance.</text>
 </svg>

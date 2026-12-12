@@ -169,7 +169,7 @@ def cosine():
     b.append(t(ox - 10, oy - 236, "C  unrelated", "t3", 15, 600, "end"))
     b.append(t(ox + 372, oy + 22, "dimension i", "t3", 13, anchor="end"))
     b.append(t(ox - 12, oy - 282, "dimension j", "t3", 13, anchor="end"))
-    b.append(lines(56, 480, ["384 dimensions, drawn in two. Only the angle counts:", "length tracks how long the text is, not what it means."], "t3", 14, 20))
+    b.append(lines(56, 480, ["384 dimensions, drawn in two. Only the angle between", "the vectors counts, not how long they are."], "t3", 14, 20))
 
     # Formula.
     fx = 600
@@ -194,7 +194,7 @@ def cosine():
     b.append(t(sx(0.23), y - 18, "C 0.23", "t3", 14, 600, "middle"))
     b.append(f'<circle cx="{sx(0.94)}" cy="{y}" r="7" class="ink"/>')
     b.append(t(sx(0.94) + 2, y - 18, "A 0.94", "t1", 14, 600, "start"))
-    b.append(t(fx, y + 62, "0.91 is calibrated for the local multilingual-e5-small model; Gemini embeddings use 0.80.", "t3", 13))
+    b.append(t(fx, y + 62, "0.91 is calibrated for the local multilingual-e5-small model. Gemini embeddings use 0.80.", "t3", 13))
 
     # Outcomes.
     b.append(rect(fx, 420, 284, 96))
@@ -202,7 +202,7 @@ def cosine():
     b.append(lines(fx + 20, 476, ["Saved as a new node: the graph", "gains a genuinely new claim."], "t2", 14, 20))
     b.append(rect(fx + 300, 420, 284, 96, "tbl"))
     b.append(t(fx + 320, 450, "At or above it", "t1", 16, 600))
-    b.append(lines(fx + 320, 476, ["The author chooses: merge into a", "vote, or publish it as a nuance."], "t2", 14, 20))
+    b.append(lines(fx + 320, 476, ["The author votes for the existing", "argument or publishes a nuance."], "t2", 14, 20))
     svg("cosine-similarity", 550, "Cosine similarity between two argument embeddings and the duplicate threshold that separates a restatement from a distinct claim", "\n".join(b))
 
 
@@ -213,9 +213,9 @@ def pipeline():
     b = [header("No argument reaches the graph twice", "A mandatory gate runs before every insert. Nothing is decided for the author.")]
     steps = [
         ("The author submits", ["POST /ai/arguments/", "check-duplicate"], True),
-        ("Text becomes a vector", ["384 floats, multilingual.", "Vendor down: the gate passes."], False),
+        ("Text becomes a vector", ["384 floats, multilingual. If the", "vendor fails, the argument passes."], False),
         ("Candidates, in SQL", ["Same debate, same side,", "the parent excluded."], False),
-        ("Closest match", ["Highest cosine, against the", "provider's own threshold."], False),
+        ("Closest match", ["The best score is compared with", "the provider's own threshold."], False),
     ]
     x, y, w, h, gap = 56, 136, 260, 118, 22
     for i, (head, body, code) in enumerate(steps):
@@ -234,7 +234,7 @@ def pipeline():
     oy = y + h + 82
     b.append(rect(x + 40, oy, 330, 104))
     b.append(t(x + 60, oy + 36, "Saved", "t1", 17, 600))
-    b.append(lines(x + 60, oy + 64, ["Stored as a new argument; its embedding", "is computed after the response."], "t2", 14, 20))
+    b.append(lines(x + 60, oy + 64, ["Stored as a new argument. Its embedding", "is computed after the response."], "t2", 14, 20))
     b.append(rect(W - 56 - 480, oy, 480, 104, "tbl"))
     b.append(t(W - 56 - 460, oy + 36, "The author decides, in a dialog", "t1", 17, 600))
     b.append(lines(W - 56 - 460, oy + 64, ["Merge: a vote on the existing argument raises its weight.", "Nuance: publish it, because it adds something new."], "t2", 14, 20))
@@ -245,7 +245,7 @@ def pipeline():
 
 
 def lasso():
-    b = [header("Draw a region, summarise exactly that region", "The lasso picks arguments on the canvas; the model sees those and nothing else.")]
+    b = [header("Draw a region, summarise exactly that region", "The lasso picks arguments on the canvas, and the model sees only those.")]
     y0, h = 132, 330
     # Canvas.
     b.append(rect(56, y0, 400, h))
@@ -307,7 +307,7 @@ def lasso():
 
 
 def stance():
-    b = [header("A node's side is local. Its stance toward the thesis is derived.", "Stored sides answer the parent; the synthesis needs each argument's position on the thesis.")]
+    b = [header("A stored side answers the parent, not the thesis", "The synthesis works out each argument's stance on the thesis from its chain of parents.")]
     cx, w, h = 520, 200, 50
     chain = [("Thesis", "tbl", "bl", None), ("side: against", "tag", "ag", ("flip", "against the thesis", "ag")),
              ("side: pro", "tpro", "pro", ("keep", "against the thesis", "ag")), ("side: against", "tag", "ag", ("flip", "for the thesis", "pro"))]
@@ -322,23 +322,23 @@ def stance():
             b.append(t(cx + w / 2 + 22, y + 31, verb, "t3", 14))
             b.append(path(f"M{cx + w / 2 + 62} {y + 26} H{cx + w / 2 + 88}", "ln", 1.2))
             b.append(t(cx + w / 2 + 98, y + 31, res, rc, 15, 600))
-    b.append(rect(56, 140, 300, 112))
-    b.append(t(76, 172, "The trap", "t1", 16, 600))
-    b.append(lines(76, 198, ["Read as a thesis label, a deep node's", "stored side mislabels half the tree:", "an objection to an objection supports."], "t2", 14, 20))
-    b.append(rect(56, 268, 300, 112))
-    b.append(t(76, 300, "The rule", "t1", 16, 600))
-    b.append(lines(76, 326, ["Walk to the root, flip on every", "against link, stop on a repeat. One", "helper, shared by the synthesis prompt."], "t2", 14, 20))
-    b.append(rect(884, 140, 300, 240))
-    b.append(t(904, 172, "Why it matters", "t1", 16, 600))
-    b.append(lines(904, 198, ["The synthesis prompt labels every", "entry for or against the thesis and", "tells the model to treat that label", "as binding.", "", "Get it wrong and a summary puts", "speakers on the side they spent the", "thread arguing against."], "t2", 14, 21))
-    svg("effective-stance", 430, "Stored side is relative to the parent; the stance towards the thesis is derived by reversing it on every against link", "\n".join(b))
+    b.append(rect(56, 132, 300, 132))
+    b.append(t(76, 164, "The trap", "t1", 16, 600))
+    b.append(lines(76, 190, ["The stored side says whether a node", "agrees with its parent, not with the", "thesis. An objection to an objection", "actually supports the thesis."], "t2", 14, 20))
+    b.append(rect(56, 278, 300, 132))
+    b.append(t(76, 310, "The rule", "t1", 16, 600))
+    b.append(lines(76, 336, ["Walk up to the thesis and flip the", "side at every against link. If a node", "repeats, the walk stops. The synthesis", "prompt uses this one helper."], "t2", 14, 20))
+    b.append(rect(884, 132, 300, 278))
+    b.append(t(904, 164, "Why it matters", "t1", 16, 600))
+    b.append(lines(904, 190, ["The synthesis prompt labels every", "entry for or against the thesis and", "tells the model to treat that label", "as binding.", "", "Get it wrong and a summary puts", "speakers on the side they spent the", "thread arguing against."], "t2", 14, 21))
+    svg("effective-stance", 450, "Stored side is relative to the parent, and the stance towards the thesis is derived by reversing it on every against link", "\n".join(b))
 
 
 # --- architecture ----------------------------------------------------------------------------
 
 
 def architecture():
-    b = [header("One contract package, one guard, one synthesis path", "Every API contract lives in @argora/core; every debate-scoped route goes through one guard.")]
+    b = [header("One contract package, one guard, one synthesis path", "Every API contract lives in @argora/core, and every debate-scoped route goes through one guard.")]
     y0 = 132
     b.append(rect(56, y0, 300, 296))
     b.append(t(76, y0 + 32, "Client", "t3", 14))
@@ -370,7 +370,7 @@ def architecture():
     for i, (label, head, rows) in enumerate(
         [
             ("AI layer, strategy pattern", "interface LlmProvider", ["watsonx.ai, 3 models", "together.ai, 4 models", "Gemini", "Claude, GPT: not wired"]),
-            ("Embeddings, one active vendor", "multilingual-e5-small, 384 dimensions", ["or gemini-embedding-001 / watsonx;", "switching vendors means re-embedding"]),
+            ("Embeddings, one active vendor", "multilingual-e5-small, 384 dimensions", ["or gemini-embedding-001 or watsonx.", "Switching vendors means re-embedding."]),
             ("PostgreSQL 16 + pgvector", "Archive-only: rows are never deleted", ["partial unique indexes, embeddings as JSONB"]),
         ]
     ):

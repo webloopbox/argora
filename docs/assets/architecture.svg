@@ -41,7 +41,7 @@
 
 <rect class="bg" x="0" y="0" width="1240" height="600" rx="16"/>
 <text x="56" y="66" class="t1" font-size="28" font-weight="600" text-anchor="start">One contract package, one guard, one synthesis path</text>
-<text x="56" y="96" class="t2" font-size="16" font-weight="400" text-anchor="start">Every API contract lives in @argora/core; every debate-scoped route goes through one guard.</text>
+<text x="56" y="96" class="t2" font-size="16" font-weight="400" text-anchor="start">Every API contract lives in @argora/core, and every debate-scoped route goes through one guard.</text>
 <rect x="56" y="132" width="300" height="296" rx="12" class="card" stroke-width="1"/>
 <text x="76" y="164" class="t3" font-size="14" font-weight="400" text-anchor="start">Client</text>
 <text x="76" y="190" class="t1" font-size="18" font-weight="600" text-anchor="start">React 19 + TypeScript</text>
@@ -89,8 +89,8 @@
 <rect x="786" y="338" width="398" height="112" rx="12" class="card" stroke-width="1"/>
 <text x="806" y="368" class="t3" font-size="14" font-weight="400" text-anchor="start">Embeddings, one active vendor</text>
 <text x="806" y="392" class="t1" font-size="14" font-weight="600" text-anchor="start">multilingual-e5-small, 384 dimensions</text>
-<text x="806" y="416" class="t2" font-size="13" font-weight="400" text-anchor="start">or gemini-embedding-001 / watsonx;</text>
-<text x="806" y="436" class="t2" font-size="13" font-weight="400" text-anchor="start">switching vendors means re-embedding</text>
+<text x="806" y="416" class="t2" font-size="13" font-weight="400" text-anchor="start">or gemini-embedding-001 or watsonx.</text>
+<text x="806" y="436" class="t2" font-size="13" font-weight="400" text-anchor="start">Switching vendors means re-embedding.</text>
 <path d="M742 514 H780" class="ln" stroke-width="1.5" marker-end="url(#arr)" fill="none"/>
 <rect x="786" y="464" width="398" height="96" rx="12" class="card" stroke-width="1"/>
 <text x="806" y="494" class="t3" font-size="14" font-weight="400" text-anchor="start">PostgreSQL 16 + pgvector</text>
