@@ -68,7 +68,7 @@ export function StatsStrip() {
             transition={{ duration: 0.3, delay: 0.05 * idx, ease: "easeOut" }}
             className="flex items-center gap-2.5 rounded-2xl px-2 py-2 sm:gap-3 sm:px-3"
           >
-            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-xl sm:h-10 sm:w-10 bg-gradient-to-br from-indigo-500/10 to-fuchsia-500/10 text-violet-700 dark:text-violet-300">
+            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-xl sm:h-10 sm:w-10 bg-default-100 dark:bg-zinc-800 text-default-700 dark:text-zinc-300">
               <entry.icon size={18} />
             </div>
             <div>

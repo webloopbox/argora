@@ -126,7 +126,7 @@ function PanelBody({
     <div className="flex h-full flex-col">
       <header className="flex items-start justify-between gap-3 border-b border-default-100 px-5 py-4 dark:border-zinc-800">
         <div>
-          <div className="flex items-center gap-2 text-xs font-medium text-violet-700 dark:text-violet-300">
+          <div className="flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-300">
             <MessageCircle size={12} />
             <span>{ui.debates.argumentForm.panelTitle}</span>
           </div>
@@ -138,7 +138,7 @@ function PanelBody({
           type="button"
           onClick={onClose}
           aria-label={ui.debates.argumentForm.cancel}
-          className="rounded-full p-1.5 text-default-500 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 dark:text-zinc-400 dark:hover:bg-zinc-800"
+          className="rounded-full p-1.5 text-default-500 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:text-zinc-400 dark:hover:bg-zinc-800"
         >
           <X size={16} />
         </button>
@@ -155,7 +155,7 @@ function PanelBody({
           />
         ) : (
           <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-default-200 bg-white/60 px-4 py-8 text-center">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-indigo-500/15 to-fuchsia-500/15 text-violet-700">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-default-100 dark:bg-zinc-800 text-default-700 dark:text-zinc-300">
               <Lock size={16} />
             </span>
             <p className="text-sm text-default-600">

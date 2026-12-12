@@ -2,6 +2,7 @@ import { Button } from "@heroui/react";
 import { PlusCircle } from "lucide-react";
 import { motion } from "framer-motion";
 import { ui } from "../../texts/ui";
+import { HeroGraphBackdrop } from "./HeroGraphBackdrop";
 
 interface HeroSectionProps {
   isAuthenticated: boolean;
@@ -14,24 +15,10 @@ export function HeroSection({
   onSignIn,
   onCreateDebate,
 }: HeroSectionProps) {
-  const title = ui.dashboard.heroTitle;
-  const accent = ui.dashboard.heroTitleAccent;
-  const titleHead = title.slice(0, title.length - accent.length).trim();
 
   return (
     <section className="relative overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-violet-400/30 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-24 -top-10 h-80 w-80 rounded-full bg-fuchsia-400/25 blur-3xl"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/3 top-40 h-64 w-64 rounded-full bg-indigo-400/20 blur-3xl"
-      />
+      <HeroGraphBackdrop />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 pb-6 pt-8 sm:px-6 sm:pb-10 sm:pt-20">
         <motion.div
@@ -41,10 +28,7 @@ export function HeroSection({
           className="max-w-3xl"
         >
           <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl dark:text-zinc-100">
-            {titleHead}{" "}
-            <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">
-              {accent}
-            </span>
+            {ui.dashboard.heroTitle}
           </h1>
           <p className="mt-5 max-w-2xl text-base text-default-600 sm:text-lg dark:text-zinc-400">
             {ui.dashboard.heroSubtitle}

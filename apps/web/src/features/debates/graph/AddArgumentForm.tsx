@@ -261,16 +261,16 @@ export function AddArgumentForm({
     <>
       <form onSubmit={handleSubmit} className="space-y-5" noValidate>
         {parent ? (
-          <div className="rounded-2xl border border-violet-200 bg-violet-50/60 p-3 text-xs dark:border-violet-800 dark:bg-violet-900/20">
+          <div className="rounded-2xl border border-default-200 bg-default-50/60 p-3 text-xs dark:border-zinc-700 dark:bg-zinc-800/60">
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 font-medium text-violet-700 dark:text-violet-300">
+              <span className="inline-flex items-center gap-1.5 font-medium text-blue-700 dark:text-blue-300">
                 <CornerUpRight size={12} />
                 {ui.debates.graph.replyingToEyebrow}
               </span>
               <button
                 type="button"
                 onClick={onClearParent}
-                className="rounded-md text-violet-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 dark:text-violet-400"
+                className="rounded-md text-blue-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:text-blue-400"
               >
                 {ui.debates.graph.attachToThesis}
               </button>
@@ -289,7 +289,7 @@ export function AddArgumentForm({
                 onClick={() =>
                   setExpandedParentId(parentExpanded ? null : parent.id)
                 }
-                className="mt-1 inline-flex items-center gap-1 rounded-md text-[11px] font-medium text-violet-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 dark:text-violet-400"
+                className="mt-1 inline-flex items-center gap-1 rounded-md text-[11px] font-medium text-blue-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:text-blue-400"
                 aria-expanded={parentExpanded}
               >
                 <ChevronDown
@@ -364,9 +364,9 @@ export function AddArgumentForm({
                 setAiMode(e.target.checked);
                 setAiError(null);
               }}
-              className="rounded accent-violet-600"
+              className="rounded accent-blue-600"
             />
-            <Bot size={12} className="text-violet-600 dark:text-violet-400" />
+            <Bot size={12} className="text-blue-600 dark:text-blue-400" />
             {ui.debates.argumentForm.aiToggleLabel}
           </label>
 
@@ -383,7 +383,7 @@ export function AddArgumentForm({
                   type="button"
                   onClick={() => void handleGenerate()}
                   disabled={generating || !modelId}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700 transition-colors hover:bg-violet-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-violet-700 dark:bg-violet-900/30 dark:text-violet-300 dark:hover:bg-violet-900/50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-default-200 bg-default-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-blue-300 dark:hover:bg-zinc-700/60"
                 >
                   <PenLine size={11} />
                   {generating

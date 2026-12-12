@@ -157,7 +157,7 @@ function VoteButton({
       aria-pressed={active}
       onClick={onClick}
       disabled={disabled || pending}
-      className={`group inline-flex items-center gap-1 rounded-lg p-1 text-[11px] font-semibold tabular-nums transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 disabled:cursor-not-allowed disabled:opacity-60 ${
+      className={`group inline-flex items-center gap-1 rounded-lg p-1 text-[11px] font-semibold tabular-nums transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 disabled:cursor-not-allowed disabled:opacity-60 ${
         active ? activeClass : idleClass
       }`}
     >

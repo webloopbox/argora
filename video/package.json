@@ -2,16 +2,22 @@
   "name": "brainstorm-video",
   "version": "1.0.0",
   "private": true,
-  "description": "Remotion promo/demo video for Brainstorm — IBM-styled animated captions + ElevenLabs voiceover.",
+  "description": "Remotion demo film for Argora: scripted 4K recordings under a virtual camera, synthesized SFX, optional ElevenLabs voiceover.",
   "type": "module",
   "scripts": {
     "studio": "remotion studio",
     "dev": "remotion studio",
-    "render": "remotion render BrainstormDemo out/brainstorm-demo.mp4 --codec=h264",
-    "still": "remotion still BrainstormDemo out/frame.png --frame=90",
+    "render": "remotion render ArgoraDemo out/argora-demo.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=320k",
+    "still": "remotion still ArgoraDemo out/frame.png --frame=600",
     "voiceover": "node scripts/generate-voiceover.mjs",
     "typecheck": "tsc --noEmit",
-    "upgrade": "remotion upgrade"
+    "upgrade": "remotion upgrade",
+    "render:draft": "remotion render ArgoraDemo out/argora-demo-draft.mp4 --codec=h264 --scale=0.5 --crf=26",
+    "record": "node recorder/record.mjs",
+    "sfx": "uv run --with numpy scripts/generate-sfx.py",
+    "music": "tsx scripts/music-cues.ts | uv run --with numpy scripts/generate-music.py",
+    "master": "bash scripts/master.sh",
+    "readme-media": "bash scripts/readme-media.sh"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.0",
@@ -23,6 +29,7 @@
   },
   "devDependencies": {
     "@types/react": "^18.3.12",
+    "tsx": "^4.23.15",
     "typescript": "^5.6.3"
   }
 }

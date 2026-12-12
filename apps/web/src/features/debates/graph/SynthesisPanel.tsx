@@ -137,7 +137,7 @@ function SynthesisBody({
     >
       <header className="flex items-start justify-between gap-3 border-b border-default-100 px-5 py-4 dark:border-zinc-800">
         <div>
-          <div className="flex items-center gap-2 text-xs font-medium text-violet-700 dark:text-violet-300">
+          <div className="flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-300">
             {mode === "full" ? <ScrollText size={12} /> : <Lasso size={12} />}
             <span>
               {mode === "full"
@@ -155,7 +155,7 @@ function SynthesisBody({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-full p-1.5 text-default-500 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 dark:text-zinc-400 dark:hover:bg-zinc-800"
+          className="rounded-full p-1.5 text-default-500 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:text-zinc-400 dark:hover:bg-zinc-800"
         >
           <X size={16} />
         </button>
@@ -172,20 +172,20 @@ function SynthesisBody({
         ) : result ? (
           <div
             className={
-              "rounded-2xl border border-violet-100 bg-violet-50/50 px-4 py-4 text-sm leading-relaxed text-default-800 dark:border-violet-900/40 dark:bg-violet-950/30 dark:text-zinc-200 " +
+              "rounded-2xl border border-default-200 bg-default-50/50 px-4 py-4 text-sm leading-relaxed text-default-800 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-200 " +
               "[&_p]:my-2 [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 " +
               "[&_h3]:mt-4 [&_h3:first-child]:mt-0 [&_h3]:mb-1.5 [&_h3]:text-sm [&_h3]:font-semibold " +
-              "[&_h3]:text-violet-700 dark:[&_h3]:text-violet-300 " +
+              "[&_h3]:text-blue-700 dark:[&_h3]:text-blue-300 " +
               "[&_strong]:font-semibold [&_strong]:text-default-900 " +
               "[&_em]:italic " +
               "[&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5 " +
               "[&_ol]:my-2 [&_ol]:list-decimal [&_ol]:pl-5 " +
               "[&_li]:my-1 " +
-              "[&_code]:rounded [&_code]:bg-violet-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-xs"
+              "[&_code]:rounded [&_code]:bg-default-100 [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-xs"
             }
           >
             <ReactMarkdown>{result}</ReactMarkdown>
-            <p className="mt-3 border-t border-violet-100 pt-2 text-[11px] text-default-500 dark:border-violet-900/40 dark:text-zinc-400">
+            <p className="mt-3 border-t border-default-200 pt-2 text-[11px] text-default-500 dark:border-zinc-700 dark:text-zinc-400">
               {ui.debates.ai.synthesisModelLabel}{" "}
               {providers.find((p) => p.id === resultModelId)?.name ??
                 resultModelId}

@@ -91,7 +91,7 @@ export function SideMismatchDialog({
             <button
               type="button"
               onClick={onClose}
-              className="shrink-0 rounded-full p-1.5 text-default-400 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              className="shrink-0 rounded-full p-1.5 text-default-400 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
             >
               <X size={15} />
             </button>

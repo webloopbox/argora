@@ -122,7 +122,7 @@ function GroupDetailBody({ groupId }: { groupId: string }) {
       <button
         type="button"
         onClick={() => navigate("/grupy")}
-        className="mb-6 inline-flex items-center gap-2 text-sm text-default-500 transition-colors hover:text-default-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded-md dark:text-zinc-400 dark:hover:text-zinc-100"
+        className="mb-6 inline-flex items-center gap-2 text-sm text-default-500 transition-colors hover:text-default-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-md dark:text-zinc-400 dark:hover:text-zinc-100"
       >
         <ArrowLeft size={14} />
         {ui.groups.detail.backToList}
@@ -135,7 +135,7 @@ function GroupDetailBody({ groupId }: { groupId: string }) {
         className="mb-8 flex flex-col gap-4 rounded-3xl border border-default-100 bg-white/80 p-6 shadow-sm backdrop-blur sm:p-8 lg:flex-row lg:items-start lg:justify-between dark:border-zinc-800 dark:bg-zinc-900/80"
       >
         <div>
-          <div className="flex items-center gap-2 text-xs font-medium text-violet-700 dark:text-violet-300">
+          <div className="flex items-center gap-2 text-xs font-medium text-blue-700 dark:text-blue-300">
             <Users size={12} />
             <span>{ui.groups.detail.eyebrow}</span>
           </div>
@@ -155,7 +155,7 @@ function GroupDetailBody({ groupId }: { groupId: string }) {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to={`/dyskusje/utworz?grupa=${group.id}`}
-            className="inline-flex items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-3 py-2 text-sm font-semibold text-violet-700 transition-colors hover:bg-violet-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 dark:border-violet-700/40 dark:bg-violet-900/30 dark:text-violet-300 dark:hover:bg-violet-900/50"
+            className="inline-flex items-center gap-2 rounded-xl border border-default-200 bg-default-50 px-3 py-2 text-sm font-semibold text-blue-700 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-blue-300 dark:hover:bg-zinc-700/60"
           >
             <Plus size={14} />
             {ui.groups.detail.createDebate}
@@ -255,7 +255,7 @@ function GroupErrorView({
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6">
       <div className="flex flex-col items-center rounded-3xl border border-default-100 bg-white/80 px-6 py-16 text-center shadow-sm backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/80">
-        <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-indigo-500/10 to-fuchsia-500/10 text-violet-700 dark:text-violet-300">
+        <div className="grid h-14 w-14 place-items-center rounded-2xl bg-default-100 dark:bg-zinc-800 text-default-700 dark:text-zinc-300">
           <Users size={26} />
         </div>
         <h1 className="mt-5 text-xl font-semibold tracking-tight dark:text-zinc-100">
@@ -485,13 +485,13 @@ function GroupDebatesSection({ debates, groupId }: GroupDebatesSectionProps) {
 
       {debates.length === 0 ? (
         <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-default-200 bg-white/60 px-6 py-12 text-center dark:border-zinc-700 dark:bg-zinc-900/60">
-          <MessageSquareQuote size={22} className="text-violet-600 dark:text-violet-400" />
+          <MessageSquareQuote size={22} className="text-blue-600 dark:text-blue-400" />
           <p className="text-sm text-default-600 dark:text-zinc-400">
             {ui.groups.detail.debatesEmpty}
           </p>
           <Link
             to={`/dyskusje/utworz?grupa=${groupId}`}
-            className="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
           >
             <Plus size={14} />
             {ui.groups.detail.createDebate}
@@ -503,7 +503,7 @@ function GroupDebatesSection({ debates, groupId }: GroupDebatesSectionProps) {
             <li key={debate.id}>
               <Link
                 to={`/dyskusje/${debate.id}`}
-                className="block rounded-2xl border border-default-100 bg-white/80 p-4 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 dark:border-zinc-800 dark:bg-zinc-900/80"
+                className="block rounded-2xl border border-default-100 bg-white/80 p-4 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:border-zinc-800 dark:bg-zinc-900/80"
               >
                 <p className="line-clamp-3 text-sm font-medium text-default-900 dark:text-zinc-100">
                   {debate.thesis}

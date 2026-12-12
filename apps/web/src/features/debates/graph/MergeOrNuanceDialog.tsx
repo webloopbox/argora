@@ -86,7 +86,7 @@ export function MergeOrNuanceDialog({
             <button
               type="button"
               onClick={onClose}
-              className="shrink-0 rounded-full p-1.5 text-default-400 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              className="shrink-0 rounded-full p-1.5 text-default-400 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
             >
               <X size={15} />
             </button>
@@ -134,7 +134,7 @@ export function MergeOrNuanceDialog({
               size="md"
               onPress={() => void handleMerge()}
               isDisabled={merging}
-              className="w-full gap-2 border-violet-200 text-violet-700 hover:bg-violet-50 dark:border-violet-500/30 dark:text-violet-400 dark:hover:bg-violet-500/10"
+              className="w-full gap-2 border-default-200 text-blue-700 hover:bg-default-50 dark:border-zinc-700 dark:text-blue-400 dark:hover:bg-zinc-700/60"
             >
               <GitMerge size={14} />
               {merging

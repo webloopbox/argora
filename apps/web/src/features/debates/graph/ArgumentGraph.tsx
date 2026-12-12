@@ -43,8 +43,8 @@ const MINIMAP_STROKE: Record<string, string> = {
   pro: "#16a34a",
   against: "#dc2626",
 };
-const MINIMAP_THESIS_FILL = "#a78bfa";
-const MINIMAP_THESIS_STROKE = "#7c3aed";
+const MINIMAP_THESIS_FILL = "#60a5fa";
+const MINIMAP_THESIS_STROKE = "#2563eb";
 
 // The provider is mounted here rather than around <ReactFlow> itself so the
 // body below can call `useReactFlow` / `useViewport` directly - the lasso
@@ -127,7 +127,7 @@ function ArgumentGraphBody({
   return (
     <div
       ref={containerRef}
-      className="relative h-full w-full bg-gradient-to-br from-white via-default-50 to-violet-50/30 dark:from-zinc-950 dark:via-zinc-900 dark:to-violet-950/30"
+      className="relative h-full w-full bg-gradient-to-br from-white via-default-50 to-default-50 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-900"
       style={{
         touchAction: lassoMode ? "none" : undefined,
         cursor: lassoMode ? "crosshair" : undefined,
@@ -139,7 +139,7 @@ function ArgumentGraphBody({
       {!isReady && (
         <div className="absolute inset-0 z-50 flex items-center justify-center">
           <Loader2
-            className="animate-spin text-violet-500 opacity-50"
+            className="animate-spin text-blue-500 opacity-50"
             size={32}
           />
         </div>

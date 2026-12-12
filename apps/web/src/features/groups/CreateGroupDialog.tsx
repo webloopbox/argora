@@ -102,7 +102,7 @@ function CreateGroupPanel({
     >
       <header className="flex items-start justify-between gap-3 border-b border-default-100 px-5 py-4 dark:border-zinc-800">
         <div className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-indigo-500/15 to-fuchsia-500/15 text-violet-700 dark:text-violet-300">
+          <span className="grid h-8 w-8 place-items-center rounded-xl bg-default-100 dark:bg-zinc-800 text-default-700 dark:text-zinc-300">
             <Users size={14} />
           </span>
           <div>
@@ -118,7 +118,7 @@ function CreateGroupPanel({
           type="button"
           onClick={onClose}
           aria-label={ui.common.close}
-          className="rounded-full p-1.5 text-default-500 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 dark:text-zinc-400 dark:hover:bg-zinc-800"
+          className="rounded-full p-1.5 text-default-500 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:text-zinc-400 dark:hover:bg-zinc-800"
         >
           <X size={16} />
         </button>

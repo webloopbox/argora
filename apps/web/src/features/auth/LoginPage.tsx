@@ -125,7 +125,7 @@ export function LoginPage() {
         {ui.auth.login.switchPrompt}{" "}
         <Link
           to="/rejestracja"
-          className="font-medium text-violet-600 hover:text-violet-700"
+          className="font-medium text-blue-600 hover:text-blue-700"
         >
           {ui.auth.login.switchAction}
         </Link>

@@ -32,7 +32,7 @@ export function FiltersBar({ value, onChange }: FiltersBarProps) {
             role="tab"
             aria-selected={isActive}
             onClick={() => onChange(filter.key)}
-            className={`relative rounded-full px-4 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+            className={`relative rounded-full px-4 py-1.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
               isActive
                 ? "text-default-900 dark:text-zinc-100"
                 : "text-default-500 hover:text-default-900 dark:text-zinc-400 dark:hover:text-zinc-100"
@@ -41,7 +41,7 @@ export function FiltersBar({ value, onChange }: FiltersBarProps) {
             {isActive && (
               <motion.span
                 layoutId="filter-active-pill"
-                className="absolute inset-0 rounded-full bg-gradient-to-r from-indigo-500/10 via-violet-500/10 to-fuchsia-500/10 ring-1 ring-violet-300/50"
+                className="absolute inset-0 rounded-full bg-default-100 ring-1 ring-default-200 dark:bg-zinc-800 dark:ring-zinc-700"
                 transition={{ type: "spring", stiffness: 400, damping: 32 }}
               />
             )}

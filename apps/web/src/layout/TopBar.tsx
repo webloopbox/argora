@@ -44,9 +44,9 @@ export function TopBar() {
             <NavLink to="/" className="group flex items-center gap-2">
               <ArgoraMark
                 size={26}
-                className="text-violet-600 transition-transform group-hover:scale-[1.04] dark:text-violet-400"
+                className="transition-transform group-hover:scale-[1.04]"
               />
-              <span className="text-lg font-semibold tracking-tight text-violet-700 dark:text-violet-500">
+              <span className="text-lg font-bold tracking-tight text-default-900 dark:text-zinc-50">
                 {ui.app.name}
               </span>
             </NavLink>

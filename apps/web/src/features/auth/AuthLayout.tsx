@@ -5,18 +5,10 @@ import { ui } from "../../texts/ui";
 
 // Standalone shell for /logowanie and /rejestracja - intentionally no
 // TopBar so first-time visitors aren't distracted by signed-out nav.
-// Renders a single centred card on a gradient background.
+// Renders a single centred card on a plain background.
 export function AuthLayout() {
   return (
-    <div className="relative flex min-h-full items-center justify-center overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-fuchsia-50 px-4 py-12 text-default-900 dark:from-zinc-950 dark:via-zinc-950 dark:to-zinc-900 dark:text-zinc-100">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -left-32 top-0 h-96 w-96 rounded-full bg-violet-400/30 blur-3xl dark:bg-violet-600/20"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-fuchsia-400/25 blur-3xl dark:bg-fuchsia-600/15"
-      />
+    <div className="relative flex min-h-full items-center justify-center overflow-hidden bg-default-50 px-4 py-12 text-default-900 dark:bg-zinc-950 dark:text-zinc-100">
 
       <motion.div
         initial={{ opacity: 0, y: 12 }}
@@ -28,8 +20,8 @@ export function AuthLayout() {
           to="/"
           className="mb-8 flex items-center justify-center gap-2"
         >
-          <ArgoraMark size={30} className="text-violet-600 dark:text-violet-400" />
-          <span className="text-xl font-semibold tracking-tight text-violet-700 dark:text-violet-500">
+          <ArgoraMark size={30} />
+          <span className="text-xl font-bold tracking-tight text-default-900 dark:text-zinc-50">
             {ui.app.name}
           </span>
         </NavLink>

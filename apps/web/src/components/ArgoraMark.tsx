@@ -1,38 +1,50 @@
 interface ArgoraMarkProps {
-  /** Rendered size in px. The geometry is drawn on a 24-unit grid and scales cleanly. */
+  /** Rendered size in px. The geometry is drawn on a 100-unit grid and scales cleanly. */
   size?: number;
   className?: string;
 }
 
 /**
- * The Argora mark: the letter A split down its centre line. The left half
- * carries full ink, the right half 55% - a thesis and the objection answering
- * it, in one letterform.
+ * The Argora mark: a three-node argument graph. A blue thesis at the top, one
+ * green (support) and one red (challenge) argument hanging off it - the whole
+ * product in one glyph.
  *
- * Each half is a single closed path that already contains its half of the
- * crossbar. Drawing the crossbar as a separate rectangle would make it overlap
- * the legs, and the 55% half would then stack opacity into a darker patch.
- *
- * Both halves paint with `currentColor`, so the mark takes the colour of the
- * element it sits in and needs no light/dark variant of its own. It is drawn
- * bare, never on a tinted tile.
+ * Green and red here carry their product meaning (For / Against), so the mark
+ * stays consistent with the load-bearing colour coding rather than borrowing
+ * it. The colours come from the `pro` / `against` theme scales, with lighter
+ * steps in dark mode, so the mark ignores `currentColor`.
  */
 export function ArgoraMark({ size = 24, className }: ArgoraMarkProps) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
+      viewBox="0 0 100 100"
       role="img"
       aria-hidden="true"
-      className={className}
+      className={`overflow-visible ${className ?? ""}`}
     >
-      <path d="M12 2.8 L2.4 21.2 L6.6 21.2 L8.4 17.4 L12 17.4 L12 15 L9.54 15 L12 9.8 Z" />
-      <path
-        d="M12 2.8 L21.6 21.2 L17.4 21.2 L15.6 17.4 L12 17.4 L12 15 L14.46 15 L12 9.8 Z"
-        opacity="0.55"
+      <line
+        x1="50"
+        y1="22"
+        x2="24"
+        y2="78"
+        strokeWidth="8"
+        strokeLinecap="round"
+        className="stroke-pro-600 dark:stroke-pro-500"
       />
+      <line
+        x1="50"
+        y1="22"
+        x2="76"
+        y2="78"
+        strokeWidth="8"
+        strokeLinecap="round"
+        className="stroke-against-600 dark:stroke-against-500"
+      />
+      <circle cx="50" cy="20" r="14" className="fill-blue-600 dark:fill-blue-500" />
+      <circle cx="24" cy="78" r="12" className="fill-pro-600 dark:fill-pro-500" />
+      <circle cx="76" cy="78" r="12" className="fill-against-600 dark:fill-against-500" />
     </svg>
   );
 }

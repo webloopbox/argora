@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://youtu.be/Fgw38GYoWFg"><b>Video walkthrough</b></a> &nbsp;·&nbsp;
+  <a href="https://youtu.be/5mUwM-8Z3Ak"><b>Video walkthrough</b></a> &nbsp;·&nbsp;
   <a href="#how-the-ai-works"><b>How the AI works</b></a> &nbsp;·&nbsp;
   <a href="#architecture"><b>Architecture</b></a> &nbsp;·&nbsp;
   <a href="#architecture-constraints"><b>Architecture constraints</b></a> &nbsp;·&nbsp;
@@ -26,19 +26,19 @@ A comment thread is a **timeline**. It rewards whoever posts most often and most
 
 Argora replaces the timeline with a **tree**. Every claim is attached to the claim it answers, so the shape of the discussion means something: a deep branch shows where the disagreement is sharpest, and a claim with no replies marks an objection nobody answered. Three AI features are built on that structure: semantic de-duplication, synthesis of a selected region, and context-aware generation.
 
-> Built as the practical part of an MSc thesis, and presented at the **IBM Innovation Project - Country Challenge 2026**. <br>A [video walkthrough](https://youtu.be/Fgw38GYoWFg) shows the running application end to end.
+> Built as the practical part of an MSc thesis, and presented at the **IBM Innovation Project - Country Challenge 2026**. <br>A [video walkthrough](https://youtu.be/5mUwM-8Z3Ak) shows the running application end to end.
 
 ---
 
 ## See it
 
 <p align="center">
-  <img src="docs/assets/screens/00-argument-graph.webp" alt="Reading the thesis, lassoing one rebuttal chain and having a model summarise exactly those three arguments" width="100%">
+  <img src="docs/assets/screens/00-argument-graph.webp" alt="Lassoing one branch of the argument tree and having a model summarise exactly the nine arguments inside it, naming each author and the weight of their argument" width="100%">
 </p>
 
 <table>
 <tr>
-<td width="50%"><img src="docs/assets/screens/01-ai-draft.webp" alt="Drafting an argument with model assistance: picking a side, choosing a model, and the proposal typing itself into the field"></td>
+<td width="50%"><img src="docs/assets/screens/01-ai-draft.webp" alt="Drafting a reply with model assistance: choosing a model, generating, and the proposal typing itself into the field"></td>
 <td width="50%"><img src="docs/assets/screens/02-duplicate-gate.webp" alt="Writing an argument that restates an existing one, and the gate catching it before it is saved: the two texts side by side, with the choice to merge or add as a nuance"></td>
 </tr>
 <tr>

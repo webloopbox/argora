@@ -105,9 +105,9 @@ export function UserSearchPicker({
 
   if (selected) {
     return (
-      <div className="flex items-center justify-between gap-3 rounded-2xl border border-violet-200 bg-violet-50/60 px-3 py-2.5 dark:border-violet-700/40 dark:bg-violet-900/30">
+      <div className="flex items-center justify-between gap-3 rounded-2xl border border-default-200 bg-default-50/60 px-3 py-2.5 dark:border-zinc-700 dark:bg-zinc-800/60">
         <div className="flex min-w-0 items-center gap-2">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-default-100 dark:bg-zinc-800 text-default-700 dark:text-zinc-300">
             <UserIcon size={14} />
           </span>
           <div className="min-w-0">
@@ -127,7 +127,7 @@ export function UserSearchPicker({
           }}
           disabled={disabled}
           aria-label={ui.users.clearSelection}
-          className="rounded-full p-1 text-default-500 transition-colors hover:bg-violet-100 hover:text-default-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 disabled:opacity-50 dark:text-zinc-400 dark:hover:bg-violet-900/50 dark:hover:text-zinc-100"
+          className="rounded-full p-1 text-default-500 transition-colors hover:bg-default-100 hover:text-default-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 disabled:opacity-50 dark:text-zinc-400 dark:hover:bg-zinc-700/60 dark:hover:text-zinc-100"
         >
           <X size={14} />
         </button>
@@ -137,7 +137,7 @@ export function UserSearchPicker({
 
   return (
     <div ref={containerRef} className="relative">
-      <div className="flex items-center gap-2 rounded-2xl border border-default-200 bg-white px-3 py-2 focus-within:border-violet-400 focus-within:ring-2 focus-within:ring-violet-100 dark:border-zinc-700 dark:bg-zinc-900 dark:focus-within:ring-violet-900/50">
+      <div className="flex items-center gap-2 rounded-2xl border border-default-200 bg-white px-3 py-2 focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-100 dark:border-zinc-700 dark:bg-zinc-900 dark:focus-within:ring-blue-900/50">
         <Search size={14} className="text-default-400 dark:text-zinc-500" />
         <input
           type="text"
@@ -181,9 +181,9 @@ export function UserSearchPicker({
                       setOpen(false);
                       setQuery("");
                     }}
-                    className="flex w-full items-center gap-3 px-3 py-2 text-left transition-colors hover:bg-violet-50 focus-visible:bg-violet-50 focus-visible:outline-none dark:hover:bg-violet-900/30 dark:focus-visible:bg-violet-900/30"
+                    className="flex w-full items-center gap-3 px-3 py-2 text-left transition-colors hover:bg-default-50 focus-visible:bg-blue-50 focus-visible:outline-none dark:hover:bg-zinc-700/60 dark:focus-visible:bg-blue-900/30"
                   >
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-default-100 dark:bg-zinc-800 text-default-700 dark:text-zinc-300">
                       <UserIcon size={14} />
                     </span>
                     <span className="min-w-0">

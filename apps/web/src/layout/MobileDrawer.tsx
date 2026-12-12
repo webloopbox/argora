@@ -70,8 +70,8 @@ export function MobileDrawer({
             className="fixed inset-y-0 left-0 z-50 flex w-[min(320px,85vw)] flex-col overflow-hidden bg-white shadow-2xl dark:bg-zinc-950 md:hidden"
           >
             <header className="flex items-center justify-between border-b border-default-100 px-5 py-4 dark:border-zinc-800">
-              <span className="flex items-center gap-2 text-lg font-semibold tracking-tight text-violet-700 dark:text-violet-500">
-                <ArgoraMark size={24} className="text-violet-600 dark:text-violet-400" />
+              <span className="flex items-center gap-2 text-lg font-bold tracking-tight text-default-900 dark:text-zinc-50">
+                <ArgoraMark size={24} />
                 {ui.app.name}
               </span>
               <button
@@ -106,7 +106,7 @@ export function MobileDrawer({
                       className={({ isActive }) =>
                         `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors ${
                           isActive
-                            ? "bg-violet-50 font-semibold text-violet-700 dark:bg-violet-900/30 dark:text-violet-200"
+                            ? "bg-default-50 font-semibold text-blue-700 dark:bg-zinc-800/60 dark:text-blue-200"
                             : "text-default-700 hover:bg-default-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
                         }`
                       }
@@ -131,7 +131,7 @@ export function MobileDrawer({
                   <Languages size={15} />
                   {ui.language.toggle}
                 </span>
-                <span className="rounded-md bg-violet-100 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-widest text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">
+                <span className="rounded-md bg-default-100 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-widest text-blue-700 dark:bg-zinc-800/60 dark:text-blue-300">
                   {lang}
                 </span>
               </button>

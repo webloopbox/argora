@@ -18,8 +18,8 @@ export function LassoOverlay({ lasso }: LassoOverlayProps) {
     >
       <polyline
         points={points}
-        fill="rgba(139, 92, 246, 0.08)"
-        stroke="rgba(139, 92, 246, 0.65)"
+        fill="rgba(37, 99, 235, 0.08)"
+        stroke="rgba(37, 99, 235, 0.65)"
         strokeWidth={2}
         strokeDasharray="6 4"
         strokeLinejoin="round"
@@ -31,7 +31,7 @@ export function LassoOverlay({ lasso }: LassoOverlayProps) {
           y1={lasso.polygon[lasso.polygon.length - 1]!.y}
           x2={lasso.polygon[0]!.x}
           y2={lasso.polygon[0]!.y}
-          stroke="rgba(139, 92, 246, 0.65)"
+          stroke="rgba(37, 99, 235, 0.65)"
           strokeWidth={2}
           strokeDasharray="6 4"
         />

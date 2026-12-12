@@ -7,3 +7,5 @@ public/audio/*.mp3
 public/clips/*.mp4
 public/clips/*.mov
 public/clips/*.webm
+# Synthesised score, regenerated from the cut's timing (`npm run music`)
+public/music/*.wav

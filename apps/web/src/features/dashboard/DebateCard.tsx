@@ -30,13 +30,9 @@ export function DebateCard({ debate, canParticipate, onOpen }: DebateCardProps) 
       transition={{ duration: 0.25, ease: "easeOut" }}
       className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-default-100 bg-white/80 p-4 shadow-sm sm:p-5 backdrop-blur transition-shadow hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/80"
     >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-violet-400/70 to-transparent opacity-0 transition-opacity group-hover:opacity-100"
-      />
 
       <div className="flex items-center gap-2 text-xs text-default-500 dark:text-zinc-400">
-        <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-indigo-500/15 to-fuchsia-500/15 text-[10px] font-semibold text-violet-700 dark:from-indigo-400/20 dark:to-fuchsia-400/20 dark:text-violet-300">
+        <span className="grid h-6 w-6 place-items-center rounded-full bg-default-100 dark:bg-zinc-800 text-[10px] font-semibold text-default-700 dark:text-zinc-300">
           {initialsFor(debate.author.displayName)}
         </span>
         <span className="font-medium text-default-700 dark:text-zinc-200">

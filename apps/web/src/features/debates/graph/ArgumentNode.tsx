@@ -56,7 +56,7 @@ function ArgumentNodeBase({ data, selected }: ArgumentNodeProps) {
       tabIndex={0}
       role="article"
       aria-label={`${sideAccent.sideLabel}: ${argument.content}`}
-      className={`group relative w-[300px] rounded-2xl border bg-gradient-to-br p-4 shadow-sm backdrop-blur transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 hover:shadow-md ${sideAccent.bg} ${sideAccent.border} ring-1 ${sideAccent.ring}`}
+      className={`group relative w-[300px] rounded-2xl border bg-gradient-to-br p-4 shadow-sm backdrop-blur transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 hover:shadow-md ${sideAccent.bg} ${sideAccent.border} ring-1 ${sideAccent.ring}`}
     >
       <Handle
         type="target"
@@ -72,7 +72,7 @@ function ArgumentNodeBase({ data, selected }: ArgumentNodeProps) {
         </span>
         <div className="flex items-center gap-1.5">
           {argument.isAiGenerated ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-violet-100/70 px-2 py-0.5 text-[10px] font-medium text-violet-700">
+            <span className="inline-flex items-center gap-1 rounded-full bg-default-100/70 px-2 py-0.5 text-[10px] font-medium text-blue-700">
               <Bot size={10} />
               {ui.debates.graph.aiBadge}
             </span>
@@ -151,7 +151,7 @@ function DeleteButton({
           onClick={handleClick}
           disabled={disabled}
           aria-label={ui.debates.graph.deleteAriaLabel}
-          className={`grid h-6 w-6 place-items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+          className={`grid h-6 w-6 place-items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
             hasChildren
               ? "cursor-not-allowed text-default-300 dark:text-zinc-600"
               : "text-default-400 hover:bg-red-50 hover:text-red-600 dark:text-zinc-500 dark:hover:bg-red-950/40 dark:hover:text-red-400"

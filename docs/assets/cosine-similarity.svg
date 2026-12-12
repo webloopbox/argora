@@ -1,89 +1,93 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 560" width="1240" height="560" role="img" aria-label="Cosine similarity between argument embeddings and the 0.91 duplicate threshold of the local multilingual-e5-small model">
-  <defs>
-    <linearGradient id="cosBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b1020"/>
-      <stop offset="1" stop-color="#121a33"/>
-    </linearGradient>
-    <linearGradient id="thrBar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#1f2947"/>
-      <stop offset="0.91" stop-color="#1f2947"/>
-      <stop offset="0.91" stop-color="#fa4d56"/>
-      <stop offset="1" stop-color="#ff8389"/>
-    </linearGradient>
-    <marker id="arrPro" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#42be65"/>
-    </marker>
-    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#4589ff"/>
-    </marker>
-    <marker id="arrMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#8d93a5"/>
-    </marker>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 550" width="1240" height="550" role="img" aria-label="Cosine similarity between two argument embeddings and the duplicate threshold that separates a restatement from a distinct claim">
 
-  <rect width="1240" height="560" fill="url(#cosBg)"/>
-  <rect x="0" y="0" width="1240" height="3" fill="#0f62fe"/>
+<style>
+  text { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  .bg { fill: #fafafa; }
+  .card { fill: #ffffff; stroke: #e4e4e7; }
+  .sunk { fill: #f4f4f5; stroke: #e4e4e7; }
+  .t1 { fill: #18181b; } .t2 { fill: #52525b; } .t3 { fill: #71717a; }
+  .ln { stroke: #a1a1aa; fill: none; } .lnf { fill: #a1a1aa; }
+  .bl { fill: #2563eb; } .sbl { stroke: #2563eb; fill: none; }
+  .pro { fill: #15803d; } .spro { stroke: #16a34a; fill: none; } .fpro { fill: #16a34a; }
+  .ag { fill: #b91c1c; } .sag { stroke: #dc2626; fill: none; } .fag { fill: #dc2626; }
+  .tbl { fill: #eff6ff; stroke: #bfdbfe; } .tpro { fill: #f0fdf4; stroke: #bbf7d0; } .tag { fill: #fef2f2; stroke: #fecaca; }
+  .bar { fill: #e4e4e7; } .ink { fill: #18181b; } .sink { stroke: #18181b; fill: none; }
+  .zone { fill: #dbeafe; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #18181b; }
+    .card { fill: #202024; stroke: #34343b; }
+    .sunk { fill: #27272a; stroke: #34343b; }
+    .t1 { fill: #fafafa; } .t2 { fill: #b4b4bc; } .t3 { fill: #8b8b95; }
+    .ln { stroke: #6b6b74; } .lnf { fill: #6b6b74; }
+    .bl { fill: #60a5fa; } .sbl { stroke: #60a5fa; }
+    .pro { fill: #4ade80; } .spro { stroke: #4ade80; } .fpro { fill: #4ade80; }
+    .ag { fill: #f87171; } .sag { stroke: #f87171; } .fag { fill: #f87171; }
+    .tbl { fill: rgba(59,130,246,0.12); stroke: rgba(96,165,250,0.45); }
+    .tpro { fill: rgba(34,197,94,0.10); stroke: rgba(74,222,128,0.40); }
+    .tag { fill: rgba(239,68,68,0.10); stroke: rgba(248,113,113,0.40); }
+    .bar { fill: #3f3f46; } .ink { fill: #fafafa; } .sink { stroke: #fafafa; }
+    .zone { fill: rgba(59,130,246,0.28); }
+  }
+</style>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" class="lnf"/>
+  </marker>
+  <marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" class="bl"/>
+  </marker>
+</defs>
 
-  <text x="48" y="58" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, monospace" font-size="14" letter-spacing="3" fill="#78a9ff">SEMANTIC DE-DUPLICATION</text>
-  <text x="48" y="96" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#f4f4f4">Cosine similarity over argument embeddings</text>
-
-  <!-- vector space -->
-  <g>
-    <circle cx="160" cy="420" r="250" fill="none" stroke="#263056" stroke-width="1" stroke-dasharray="4 6"/>
-    <line x1="160" y1="420" x2="520" y2="420" stroke="#39406b" stroke-width="1.5"/>
-    <line x1="160" y1="420" x2="160" y2="150" stroke="#39406b" stroke-width="1.5"/>
-    <text x="528" y="425" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#6f7691">dim i</text>
-    <text x="150" y="142" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#6f7691">dim j</text>
-
-    <!-- angle arc between A and B -->
-    <path d="M247.4 382.9 A 95 95 0 0 0 230.4 356.2" fill="none" stroke="#f1c21b" stroke-width="2"/>
-    <text x="258" y="356" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" fill="#f1c21b">&#952; = 19&#176;</text>
-
-    <!-- vectors -->
-    <line x1="160" y1="420" x2="390" y2="322" stroke="#42be65" stroke-width="3" marker-end="url(#arrPro)"/>
-    <line x1="160" y1="420" x2="345" y2="252" stroke="#4589ff" stroke-width="3" marker-end="url(#arrBlue)"/>
-    <line x1="160" y1="420" x2="117" y2="174" stroke="#8d93a5" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrMuted)"/>
-
-    <circle cx="160" cy="420" r="5" fill="#f4f4f4"/>
-
-    <text x="400" y="318" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#42be65">A &#183; new argument</text>
-    <text x="356" y="243" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#4589ff">B &#183; stored argument</text>
-    <text x="80" y="160" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#8d93a5">C &#183; unrelated</text>
-
-    <text x="48" y="498" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8d93a5">384-dimensional space, drawn in 2D. Only the angle matters -</text>
-    <text x="48" y="518" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8d93a5">length encodes text length, not meaning, so it is divided out.</text>
-  </g>
-
-  <!-- formula + decision -->
-  <g>
-    <rect x="600" y="140" width="596" height="128" rx="10" fill="#111831" stroke="#263056"/>
-    <text x="628" y="172" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" letter-spacing="2" fill="#6f7691">FORMULA</text>
-    <text x="628" y="212" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="22" fill="#f4f4f4">cos(&#952;) = (A &#183; B) / (&#8741;A&#8741; &#8741;B&#8741;)</text>
-    <text x="628" y="244" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="15" fill="#78a9ff">sim(A, B) = 0.94&#8195;&#8195;sim(A, C) = 0.23</text>
-
-    <!-- threshold bar -->
-    <text x="600" y="298" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" letter-spacing="2" fill="#6f7691">DECISION BAND</text>
-    <rect x="600" y="326" width="596" height="22" rx="11" fill="url(#thrBar)"/>
-    <line x1="1142" y1="316" x2="1142" y2="372" stroke="#f1c21b" stroke-width="2"/>
-    <text x="1041" y="392" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#f1c21b">0.91 &#183; local</text>
-    <text x="600" y="368" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#6f7691">0.00</text>
-    <text x="1170" y="368" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#6f7691">1.00</text>
-    <circle cx="737" cy="337" r="6" fill="#8d93a5" stroke="#0b1020" stroke-width="2"/>
-    <text x="722" y="320" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#8d93a5">0.23</text>
-    <circle cx="1160" cy="337" r="6" fill="#42be65" stroke="#0b1020" stroke-width="2"/>
-    <text x="1150" y="320" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#42be65">0.94</text>
-
-    <!-- outcomes -->
-    <rect x="600" y="412" width="288" height="112" rx="10" fill="#111831" stroke="#263056"/>
-    <text x="624" y="442" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" letter-spacing="2" fill="#8d93a5">BELOW THRESHOLD</text>
-    <text x="624" y="470" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#f4f4f4">Saved as a new node</text>
-    <text x="624" y="496" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8d93a5">The graph gains a genuinely</text>
-    <text x="624" y="514" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8d93a5">new claim.</text>
-
-    <rect x="908" y="412" width="288" height="112" rx="10" fill="#1a1228" stroke="#5b3a7a"/>
-    <text x="932" y="442" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" letter-spacing="2" fill="#be95ff">AT OR ABOVE</text>
-    <text x="932" y="470" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#f4f4f4">User picks: merge or nuance</text>
-    <text x="932" y="496" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8d93a5">Merge casts a vote on the twin;</text>
-    <text x="932" y="514" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#8d93a5">nuance publishes anyway.</text>
-  </g>
+<rect class="bg" x="0" y="0" width="1240" height="550" rx="16"/>
+<text x="56" y="66" class="t1" font-size="28" font-weight="600" text-anchor="start">Cosine similarity over argument embeddings</text>
+<text x="56" y="96" class="t2" font-size="16" font-weight="400" text-anchor="start">A new argument is compared with stored arguments on the same side of the same debate.</text>
+<path d="M150 430 H520" class="ln" stroke-width="1.2" marker-end="url(#arr)" fill="none"/>
+<path d="M150 430 V140" class="ln" stroke-width="1.2" marker-end="url(#arr)" fill="none"/>
+<path d="M450 430 A300 300 0 0 0 150 130" class="ln" stroke-width="1" stroke-dasharray="3 5" fill="none"/>
+<path d="M150 430 L320 225" class="sbl" stroke-width="2.5" marker-end="url(#arrb)" fill="none"/>
+<path d="M150 430 L378 318" class="sink" stroke-width="2.5" fill="none"/>
+<path d="M378 318 l-12 -1 l5 10 z" class="ink"/>
+<path d="M150 430 L110 200" class="ln" stroke-width="1.8" marker-end="url(#arr)" stroke-dasharray="5 5" fill="none"/>
+<path d="M228 392 A87 87 0 0 0 207 362" class="ln" stroke-width="1.5" fill="none"/>
+<text x="254" y="346" class="t2" font-size="15" font-weight="400" text-anchor="start">θ = 19°</text>
+<text x="330" y="216" class="bl" font-size="15" font-weight="600" text-anchor="start">B  stored argument</text>
+<text x="388" y="318" class="t1" font-size="15" font-weight="600" text-anchor="start">A  new argument</text>
+<text x="140" y="194" class="t3" font-size="15" font-weight="600" text-anchor="end">C  unrelated</text>
+<text x="522" y="452" class="t3" font-size="13" font-weight="400" text-anchor="end">dimension i</text>
+<text x="138" y="148" class="t3" font-size="13" font-weight="400" text-anchor="end">dimension j</text>
+<text x="56" y="480" class="t3" font-size="14" font-weight="400" text-anchor="start">384 dimensions, drawn in two. Only the angle counts:</text>
+<text x="56" y="500" class="t3" font-size="14" font-weight="400" text-anchor="start">length tracks how long the text is, not what it means.</text>
+<rect x="600" y="128" width="584" height="112" rx="12" class="card" stroke-width="1"/>
+<text x="624" y="172" class="t1 mono" font-size="20" font-weight="400" text-anchor="start">cos θ = (A · B) / (‖A‖ ‖B‖)</text>
+<text x="624" y="210" class="bl mono" font-size="15" font-weight="400" text-anchor="start">sim(A, B) = 0.94</text>
+<text x="820" y="210" class="t3 mono" font-size="15" font-weight="400" text-anchor="start">sim(A, C) = 0.23</text>
+<text x="600" y="278" class="t1" font-size="16" font-weight="600" text-anchor="start">Where each pair lands</text>
+<rect x="624" y="324" width="536" height="12" rx="6" class="bar"/>
+<rect x="1111.76" y="324" width="48.24000000000001" height="12" rx="6" class="zone"/>
+<line x1="624" y1="340" x2="624" y2="346" class="ln" stroke-width="1"/>
+<text x="624" y="364" class="t3" font-size="13" font-weight="400" text-anchor="middle">0</text>
+<line x1="758.0" y1="340" x2="758.0" y2="346" class="ln" stroke-width="1"/>
+<text x="758.0" y="364" class="t3" font-size="13" font-weight="400" text-anchor="middle">0.25</text>
+<line x1="892.0" y1="340" x2="892.0" y2="346" class="ln" stroke-width="1"/>
+<text x="892.0" y="364" class="t3" font-size="13" font-weight="400" text-anchor="middle">0.5</text>
+<line x1="1026.0" y1="340" x2="1026.0" y2="346" class="ln" stroke-width="1"/>
+<text x="1026.0" y="364" class="t3" font-size="13" font-weight="400" text-anchor="middle">0.75</text>
+<line x1="1160" y1="340" x2="1160" y2="346" class="ln" stroke-width="1"/>
+<text x="1160" y="364" class="t3" font-size="13" font-weight="400" text-anchor="middle">1</text>
+<line x1="1111.76" y1="296" x2="1111.76" y2="346" class="sbl" stroke-width="2"/>
+<text x="1103.76" y="312" class="bl" font-size="14" font-weight="600" text-anchor="end">threshold 0.91</text>
+<circle cx="747.28" cy="330" r="6" class="t3"/>
+<text x="747.28" y="312" class="t3" font-size="14" font-weight="600" text-anchor="middle">C 0.23</text>
+<circle cx="1127.84" cy="330" r="7" class="ink"/>
+<text x="1129.84" y="312" class="t1" font-size="14" font-weight="600" text-anchor="start">A 0.94</text>
+<text x="600" y="392" class="t3" font-size="13" font-weight="400" text-anchor="start">0.91 is calibrated for the local multilingual-e5-small model; Gemini embeddings use 0.80.</text>
+<rect x="600" y="420" width="284" height="96" rx="12" class="card" stroke-width="1"/>
+<text x="620" y="450" class="t1" font-size="16" font-weight="600" text-anchor="start">Below the threshold</text>
+<text x="620" y="476" class="t2" font-size="14" font-weight="400" text-anchor="start">Saved as a new node: the graph</text>
+<text x="620" y="496" class="t2" font-size="14" font-weight="400" text-anchor="start">gains a genuinely new claim.</text>
+<rect x="900" y="420" width="284" height="96" rx="12" class="tbl" stroke-width="1"/>
+<text x="920" y="450" class="t1" font-size="16" font-weight="600" text-anchor="start">At or above it</text>
+<text x="920" y="476" class="t2" font-size="14" font-weight="400" text-anchor="start">The author chooses: merge into a</text>
+<text x="920" y="496" class="t2" font-size="14" font-weight="400" text-anchor="start">vote, or publish it as a nuance.</text>
 </svg>

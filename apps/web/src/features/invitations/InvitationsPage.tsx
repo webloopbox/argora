@@ -159,7 +159,7 @@ function InvitationRow({
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-indigo-500/15 to-fuchsia-500/15 text-violet-700 dark:text-violet-300">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-default-100 dark:bg-zinc-800 text-default-700 dark:text-zinc-300">
             <Mail size={18} />
           </span>
           <div className="min-w-0">
@@ -243,7 +243,7 @@ function InvitationsEmpty() {
       transition={{ duration: 0.35, delay: 0.05, ease: "easeOut" }}
       className="flex flex-col items-center rounded-3xl border border-default-100 bg-white/70 px-6 py-16 text-center shadow-sm backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/70"
     >
-      <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-indigo-500/10 to-fuchsia-500/10 text-violet-700 dark:text-violet-300">
+      <div className="grid h-14 w-14 place-items-center rounded-2xl bg-default-100 dark:bg-zinc-800 text-default-700 dark:text-zinc-300">
         <Mail size={26} />
       </div>
       <h2 className="mt-5 text-lg font-semibold dark:text-zinc-100">
@@ -254,7 +254,7 @@ function InvitationsEmpty() {
       </p>
       <Link
         to="/grupy"
-        className="mt-6 inline-flex items-center gap-2 rounded-xl border border-default-200 bg-white px-4 py-2 text-sm font-medium text-default-800 transition-colors hover:border-violet-300 hover:text-violet-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-violet-500 dark:hover:text-violet-300"
+        className="mt-6 inline-flex items-center gap-2 rounded-xl border border-default-200 bg-white px-4 py-2 text-sm font-medium text-default-800 transition-colors hover:border-default-300 hover:text-blue-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-zinc-500 dark:hover:text-blue-300"
       >
         {ui.invitations.goToGroups}
       </Link>

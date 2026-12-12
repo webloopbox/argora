@@ -194,6 +194,18 @@ function DebateReady({ debate }: { debate: DebateDetailDto }) {
   // Precompute child counts so each node knows whether it can be deleted
   // (only leaf arguments are deletable per backend invariant).
   const argumentsList = graphState.arguments;
+
+  // The thesis card's tallies follow the live graph, so an argument added or
+  // removed on this page shows up at once. The detail payload only covers the
+  // moment before the graph has loaded. Same rule as the API: active
+  // arguments, by stored side.
+  const sideCounts = useMemo(() => {
+    if (graphState.status !== "ready") {
+      return { pro: debate.proCount, against: debate.againstCount, total: debate.argumentCount };
+    }
+    const pro = graphState.arguments.filter((a) => a.side === ArgumentSide.Pro).length;
+    return { pro, against: graphState.arguments.length - pro, total: graphState.arguments.length };
+  }, [graphState.status, graphState.arguments, debate.proCount, debate.againstCount, debate.argumentCount]);
   const childCountByArgumentId = useMemo(() => {
     const map = new Map<string, number>();
     for (const arg of argumentsList) {
@@ -259,6 +271,7 @@ function DebateReady({ debate }: { debate: DebateDetailDto }) {
         isOwner={isOwner}
         onDelete={handleDelete}
         argumentCount={graphState.status === "ready" ? graphState.arguments.length : 0}
+        sideCounts={sideCounts}
         isAuthenticated={isAuthenticated}
         onSummarizeAll={() => {
           if (graphState.status !== "ready") return;
@@ -328,6 +341,7 @@ function FloatingThesisCard({
   isOwner,
   onDelete,
   argumentCount = 0,
+  sideCounts,
   isAuthenticated = false,
   onSummarizeAll,
 }: {
@@ -336,6 +350,7 @@ function FloatingThesisCard({
   isOwner?: boolean;
   onDelete?: () => Promise<void>;
   argumentCount?: number;
+  sideCounts: { pro: number; against: number; total: number };
   isAuthenticated?: boolean;
   onSummarizeAll?: () => void;
 }) {
@@ -374,7 +389,7 @@ function FloatingThesisCard({
           type="button"
           onClick={onBack}
           aria-label={ui.debates.detail.backToFeed}
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-default-100/80 text-default-700 transition-colors hover:bg-default-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-default-100/80 text-default-700 transition-colors hover:bg-default-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
         >
           <ArrowLeft size={14} />
         </button>
@@ -384,7 +399,7 @@ function FloatingThesisCard({
               className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium ${
                 isPrivate
                   ? "border border-default-200 bg-default-50 text-default-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
-                  : "border border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-700/40 dark:bg-violet-900/30 dark:text-violet-300"
+                  : "border border-default-200 bg-default-50 text-blue-700 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-blue-300"
               }`}
             >
               {isPrivate ? <Lock size={9} /> : <Globe size={9} />}
@@ -417,7 +432,7 @@ function FloatingThesisCard({
             type="button"
             onClick={() => setExpanded((v) => !v)}
             aria-label={expanded ? ui.common.collapse : ui.common.expand}
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-default-500 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 dark:text-zinc-400 dark:hover:bg-zinc-800"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-default-500 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:text-zinc-400 dark:hover:bg-zinc-800"
           >
             {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           </button>
@@ -444,7 +459,7 @@ function FloatingThesisCard({
           >
             <div className="flex flex-wrap items-center gap-2 px-4 py-3 text-xs">
               <div className="flex items-center gap-1.5">
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-gradient-to-br from-indigo-500/15 to-fuchsia-500/15 text-[10px] font-semibold text-violet-700 dark:from-indigo-400/20 dark:to-fuchsia-400/20 dark:text-violet-300">
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-default-100 dark:bg-zinc-800 text-[10px] font-semibold text-default-700 dark:text-zinc-300">
                   {initialsFor(debate.author.displayName)}
                 </span>
                 <span className="font-medium text-default-700 dark:text-zinc-300">
@@ -454,15 +469,15 @@ function FloatingThesisCard({
               <span className="w-1" aria-hidden />
               <span className="inline-flex items-center gap-1 font-medium text-pro-700 dark:text-pro-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-pro-500" />
-                {debate.proCount}
+                {sideCounts.pro}
               </span>
               <span className="inline-flex items-center gap-1 font-medium text-against-700 dark:text-against-300">
                 <span className="h-1.5 w-1.5 rounded-full bg-against-500" />
-                {debate.againstCount}
+                {sideCounts.against}
               </span>
               <span className="inline-flex items-center gap-1 text-default-500 dark:text-zinc-400">
                 <MessageSquareQuote size={11} />
-                {debate.argumentCount}
+                {sideCounts.total}
               </span>
             </div>
 
@@ -471,7 +486,7 @@ function FloatingThesisCard({
                 <button
                   type="button"
                   onClick={onSummarizeAll}
-                  className="group inline-flex items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50/80 px-3 py-1.5 text-xs font-medium text-violet-700 transition-all hover:border-violet-300 hover:bg-violet-100 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 active:scale-[0.97] dark:border-violet-700/40 dark:bg-violet-900/30 dark:text-violet-300 dark:hover:border-violet-600/60 dark:hover:bg-violet-900/50"
+                  className="group inline-flex items-center gap-1.5 rounded-lg border border-default-200 bg-default-50/80 px-3 py-1.5 text-xs font-medium text-blue-700 transition-all hover:border-default-300 hover:bg-default-100 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 active:scale-[0.97] dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-blue-300 dark:hover:border-zinc-500 dark:hover:bg-zinc-700/60"
                 >
                   <ScrollText size={12} />
                   {ui.debates.ai.summarizeAll}
@@ -527,7 +542,7 @@ function FloatingActionToolbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.2 }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-violet-600 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm backdrop-blur transition-colors hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+            className="inline-flex items-center gap-1.5 rounded-full border border-default-200 bg-blue-600 px-3 py-1.5 text-[11px] font-semibold text-white shadow-sm backdrop-blur transition-colors hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
           >
             <Lasso size={11} />
             {ui.debates.ai.synthesizeButton} ({lassoIds.length})
@@ -561,9 +576,9 @@ function FloatingActionToolbar({
         <button
           type="button"
           onClick={onLassoToggle}
-          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
             lassoMode
-              ? "bg-violet-100 text-violet-700 hover:bg-violet-200 dark:bg-violet-900/40 dark:text-violet-200 dark:hover:bg-violet-900/60"
+              ? "bg-default-100 text-blue-700 hover:bg-default-200 dark:bg-zinc-800/60 dark:text-blue-200 dark:hover:bg-zinc-700/60"
               : "bg-default-100 text-default-700 hover:bg-default-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
           }`}
         >

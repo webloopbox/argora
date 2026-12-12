@@ -145,7 +145,7 @@ export function CreateDebatePage() {
       <button
         type="button"
         onClick={() => navigate(backTarget)}
-        className="mb-6 inline-flex items-center gap-2 text-sm text-default-500 transition-colors hover:text-default-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 rounded-md dark:text-zinc-400 dark:hover:text-zinc-100"
+        className="mb-6 inline-flex items-center gap-2 text-sm text-default-500 transition-colors hover:text-default-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-md dark:text-zinc-400 dark:hover:text-zinc-100"
       >
         <ArrowLeft size={14} />
         {group
@@ -169,8 +169,8 @@ export function CreateDebatePage() {
         </header>
 
         {group ? (
-          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-violet-200 bg-violet-50/60 px-4 py-3 dark:border-violet-700/40 dark:bg-violet-900/30">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-violet-500/15 text-violet-700 dark:text-violet-300">
+          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-default-200 bg-default-50/60 px-4 py-3 dark:border-zinc-700 dark:bg-zinc-800/60">
+            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-default-100 dark:bg-zinc-800 text-default-700 dark:text-zinc-300">
               <Users size={14} />
             </span>
             <div className="text-sm">
@@ -238,7 +238,7 @@ export function CreateDebatePage() {
             <div className="grid gap-3 sm:grid-cols-2">
               <Radio
                 value="public"
-                className="group relative flex cursor-pointer items-start gap-3 rounded-2xl border border-default-100 bg-default-50/60 p-4 transition-colors hover:border-violet-300 data-[selected]:border-violet-400 data-[selected]:bg-violet-50/60 dark:border-zinc-700 dark:bg-zinc-800/40 dark:hover:border-violet-500 dark:data-[selected]:border-violet-500 dark:data-[selected]:bg-violet-900/30"
+                className="group relative flex cursor-pointer items-start gap-3 rounded-2xl border border-default-100 bg-default-50/60 p-4 transition-colors hover:border-default-300 data-[selected]:border-blue-400 data-[selected]:bg-blue-50 dark:border-zinc-700 dark:bg-zinc-800/40 dark:hover:border-zinc-500 dark:data-[selected]:border-blue-500 dark:data-[selected]:bg-blue-900/30"
               >
                 <RadioControl className="mt-0.5">
                   <RadioIndicator />
@@ -258,7 +258,7 @@ export function CreateDebatePage() {
                 isDisabled={!privateAvailable}
                 className={
                   privateAvailable
-                    ? "group relative flex cursor-pointer items-start gap-3 rounded-2xl border border-default-100 bg-default-50/60 p-4 transition-colors hover:border-violet-300 data-[selected]:border-violet-400 data-[selected]:bg-violet-50/60 dark:border-zinc-700 dark:bg-zinc-800/40 dark:hover:border-violet-500 dark:data-[selected]:border-violet-500 dark:data-[selected]:bg-violet-900/30"
+                    ? "group relative flex cursor-pointer items-start gap-3 rounded-2xl border border-default-100 bg-default-50/60 p-4 transition-colors hover:border-default-300 data-[selected]:border-blue-400 data-[selected]:bg-blue-50 dark:border-zinc-700 dark:bg-zinc-800/40 dark:hover:border-zinc-500 dark:data-[selected]:border-blue-500 dark:data-[selected]:bg-blue-900/30"
                     : "group relative flex cursor-not-allowed items-start gap-3 rounded-2xl border border-default-100 bg-default-50/40 p-4 opacity-60 dark:border-zinc-700 dark:bg-zinc-800/40"
                 }
               >
@@ -293,7 +293,7 @@ export function CreateDebatePage() {
             <div className="grid gap-3 sm:grid-cols-2">
               <Radio
                 value={DebateLanguage.Pl}
-                className="group relative flex cursor-pointer items-center gap-3 rounded-2xl border border-default-100 bg-default-50/60 p-4 transition-colors hover:border-violet-300 data-[selected]:border-violet-400 data-[selected]:bg-violet-50/60 dark:border-zinc-700 dark:bg-zinc-800/40 dark:hover:border-violet-500 dark:data-[selected]:border-violet-500 dark:data-[selected]:bg-violet-900/30"
+                className="group relative flex cursor-pointer items-center gap-3 rounded-2xl border border-default-100 bg-default-50/60 p-4 transition-colors hover:border-default-300 data-[selected]:border-blue-400 data-[selected]:bg-blue-50 dark:border-zinc-700 dark:bg-zinc-800/40 dark:hover:border-zinc-500 dark:data-[selected]:border-blue-500 dark:data-[selected]:bg-blue-900/30"
               >
                 <RadioControl>
                   <RadioIndicator />
@@ -307,7 +307,7 @@ export function CreateDebatePage() {
 
               <Radio
                 value={DebateLanguage.En}
-                className="group relative flex cursor-pointer items-center gap-3 rounded-2xl border border-default-100 bg-default-50/60 p-4 transition-colors hover:border-violet-300 data-[selected]:border-violet-400 data-[selected]:bg-violet-50/60 dark:border-zinc-700 dark:bg-zinc-800/40 dark:hover:border-violet-500 dark:data-[selected]:border-violet-500 dark:data-[selected]:bg-violet-900/30"
+                className="group relative flex cursor-pointer items-center gap-3 rounded-2xl border border-default-100 bg-default-50/60 p-4 transition-colors hover:border-default-300 data-[selected]:border-blue-400 data-[selected]:bg-blue-50 dark:border-zinc-700 dark:bg-zinc-800/40 dark:hover:border-zinc-500 dark:data-[selected]:border-blue-500 dark:data-[selected]:bg-blue-900/30"
               >
                 <RadioControl>
                   <RadioIndicator />

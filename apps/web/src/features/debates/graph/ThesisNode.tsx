@@ -11,14 +11,14 @@ export function ThesisNode({
   return (
     <div
       tabIndex={0}
-      className={`group relative w-[360px] rounded-3xl border bg-white/95 p-5 shadow-lg backdrop-blur transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 dark:bg-zinc-900/95 ${
+      className={`group relative w-[360px] rounded-3xl border bg-white/95 p-5 shadow-lg backdrop-blur transition-shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:bg-zinc-900/95 ${
         selected
-          ? "border-violet-400 ring-2 ring-violet-300/50"
+          ? "border-blue-400 ring-2 ring-blue-300/50"
           : "border-default-200 dark:border-zinc-700"
       }`}
     >
       <div className="flex items-center gap-2 text-xs">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-500/15 to-fuchsia-500/15 px-2.5 py-1 font-medium text-violet-700 dark:text-violet-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
           {ui.debates.graph.thesisBadge}
         </span>
         <span className="text-default-500 dark:text-zinc-400">{data.authorName}</span>
@@ -43,7 +43,7 @@ export function ThesisNode({
       <Handle
         type="source"
         position={Position.Bottom}
-        className="!h-2 !w-2 !border-none !bg-violet-400"
+        className="!h-2 !w-2 !border-none !bg-blue-400"
       />
     </div>
   );

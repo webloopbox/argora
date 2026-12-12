@@ -61,7 +61,7 @@ export function ConfirmDialog({
                 type="button"
                 disabled={isPending}
                 onClick={onCancel}
-                className="shrink-0 rounded-full p-1.5 text-default-400 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 dark:hover:bg-zinc-800 disabled:opacity-50"
+                className="shrink-0 rounded-full p-1.5 text-default-400 transition-colors hover:bg-default-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 dark:hover:bg-zinc-800 disabled:opacity-50"
               >
                 <X size={16} />
               </button>

@@ -93,7 +93,6 @@ export interface UiDict {
   dashboard: {
     heroEyebrow: string;
     heroTitle: string;
-    heroTitleAccent: string;
     heroSubtitle: string;
     startDebate: string;
     browseFeed: string;
@@ -443,7 +442,6 @@ const pl: UiDict = {
   dashboard: {
     heroEyebrow: "Publiczne dyskusje",
     heroTitle: "Debatuj, argumentuj, zmieniaj zdania.",
-    heroTitleAccent: "zmieniaj zdania.",
     heroSubtitle:
       "Postaw tezę albo dołącz do cudzej. Na grafie zobaczysz, które argumenty zbierają najwięcej głosów.",
     startDebate: "Rozpocznij dyskusję",
@@ -837,7 +835,6 @@ const en: UiDict = {
   dashboard: {
     heroEyebrow: "Public debates",
     heroTitle: "Debate, argue, change minds.",
-    heroTitleAccent: "change minds.",
     heroSubtitle:
       "Post a thesis or join someone else's. The graph shows which arguments draw the most votes.",
     startDebate: "Start a debate",

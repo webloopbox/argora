@@ -1,50 +1,79 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 340" width="1240" height="340" role="img" aria-label="Argora, an interactive AI-assisted debate platform built on argumentation trees">
-  <defs>
-    <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0a0e1c"/>
-      <stop offset="0.55" stop-color="#101a38"/>
-      <stop offset="1" stop-color="#17123a"/>
-    </linearGradient>
-    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#0f62fe"/>
-      <stop offset="0.5" stop-color="#8a5cf6"/>
-      <stop offset="1" stop-color="#08bdba"/>
-    </linearGradient>
-  </defs>
 
-  <rect width="1240" height="340" fill="url(#heroBg)"/>
-  <rect x="0" y="0" width="1240" height="4" fill="url(#rule)"/>
+<style>
+  text { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+  .bg { fill: #fafafa; }
+  .card { fill: #ffffff; stroke: #e4e4e7; }
+  .sunk { fill: #f4f4f5; stroke: #e4e4e7; }
+  .t1 { fill: #18181b; } .t2 { fill: #52525b; } .t3 { fill: #71717a; }
+  .ln { stroke: #a1a1aa; fill: none; } .lnf { fill: #a1a1aa; }
+  .bl { fill: #2563eb; } .sbl { stroke: #2563eb; fill: none; }
+  .pro { fill: #15803d; } .spro { stroke: #16a34a; fill: none; } .fpro { fill: #16a34a; }
+  .ag { fill: #b91c1c; } .sag { stroke: #dc2626; fill: none; } .fag { fill: #dc2626; }
+  .tbl { fill: #eff6ff; stroke: #bfdbfe; } .tpro { fill: #f0fdf4; stroke: #bbf7d0; } .tag { fill: #fef2f2; stroke: #fecaca; }
+  .bar { fill: #e4e4e7; } .ink { fill: #18181b; } .sink { stroke: #18181b; fill: none; }
+  .zone { fill: #dbeafe; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #18181b; }
+    .card { fill: #202024; stroke: #34343b; }
+    .sunk { fill: #27272a; stroke: #34343b; }
+    .t1 { fill: #fafafa; } .t2 { fill: #b4b4bc; } .t3 { fill: #8b8b95; }
+    .ln { stroke: #6b6b74; } .lnf { fill: #6b6b74; }
+    .bl { fill: #60a5fa; } .sbl { stroke: #60a5fa; }
+    .pro { fill: #4ade80; } .spro { stroke: #4ade80; } .fpro { fill: #4ade80; }
+    .ag { fill: #f87171; } .sag { stroke: #f87171; } .fag { fill: #f87171; }
+    .tbl { fill: rgba(59,130,246,0.12); stroke: rgba(96,165,250,0.45); }
+    .tpro { fill: rgba(34,197,94,0.10); stroke: rgba(74,222,128,0.40); }
+    .tag { fill: rgba(239,68,68,0.10); stroke: rgba(248,113,113,0.40); }
+    .bar { fill: #3f3f46; } .ink { fill: #fafafa; } .sink { stroke: #fafafa; }
+    .zone { fill: rgba(59,130,246,0.28); }
+  }
+</style>
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" class="lnf"/>
+  </marker>
+  <marker id="arrb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 L10 5 L0 10 z" class="bl"/>
+  </marker>
+</defs>
 
-  <g opacity="0.85">
-    <line x1="1010" y1="120" x2="930" y2="196" stroke="#2f3b6e" stroke-width="2"/>
-    <line x1="1010" y1="120" x2="1092" y2="196" stroke="#2f3b6e" stroke-width="2"/>
-    <line x1="930" y1="196" x2="884" y2="268" stroke="#2f3b6e" stroke-width="2"/>
-    <line x1="930" y1="196" x2="976" y2="268" stroke="#2f3b6e" stroke-width="2"/>
-    <line x1="1092" y1="196" x2="1138" y2="268" stroke="#2f3b6e" stroke-width="2"/>
-    <rect x="982" y="96" width="56" height="48" rx="8" fill="#e8ecf6"/>
-    <circle cx="930" cy="196" r="22" fill="#42be65"/>
-    <circle cx="1092" cy="196" r="22" fill="#fa4d56"/>
-    <circle cx="884" cy="268" r="15" fill="#fa4d56" opacity="0.9"/>
-    <circle cx="976" cy="268" r="15" fill="#42be65" opacity="0.9"/>
-    <circle cx="1138" cy="268" r="15" fill="#a56eff" opacity="0.9"/>
-    <circle cx="1138" cy="268" r="26" fill="none" stroke="#a56eff" stroke-width="2" stroke-dasharray="5 5"/>
-  </g>
-
-  <text x="64" y="104" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" letter-spacing="4" fill="#78a9ff">AI-ASSISTED DEBATE PLATFORM</text>
-  <text x="60" y="186" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="76" font-weight="700" letter-spacing="6" fill="#ffffff">ARGORA</text>
-  <rect x="64" y="208" width="88" height="4" rx="2" fill="#0f62fe"/>
-  <text x="64" y="248" font-family="IBM Plex Sans, Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#c6cde0">Online debate rebuilt on argumentation trees, not outrage.</text>
-
-  <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12">
-    <rect x="64" y="276" width="104" height="30" rx="15" fill="#111b36" stroke="#2f3b6e"/>
-    <text x="82" y="296" fill="#a8b0c0">NestJS 11</text>
-    <rect x="178" y="276" width="104" height="30" rx="15" fill="#111b36" stroke="#2f3b6e"/>
-    <text x="196" y="296" fill="#a8b0c0">React 19</text>
-    <rect x="292" y="276" width="124" height="30" rx="15" fill="#111b36" stroke="#2f3b6e"/>
-    <text x="310" y="296" fill="#a8b0c0">PostgreSQL</text>
-    <rect x="426" y="276" width="132" height="30" rx="15" fill="#111b36" stroke="#2f3b6e"/>
-    <text x="444" y="296" fill="#a8b0c0">embeddings</text>
-    <rect x="568" y="276" width="124" height="30" rx="15" fill="#111b36" stroke="#2f3b6e"/>
-    <text x="586" y="296" fill="#a8b0c0">React Flow</text>
-  </g>
+<rect class="bg" x="0" y="0" width="1240" height="340" rx="16"/>
+<line x1="118.0" y1="120.24" x2="94.08" y2="171.76" class="spro" stroke-width="7.36" stroke-linecap="round"/>
+<line x1="118.0" y1="120.24" x2="141.92000000000002" y2="171.76" class="sag" stroke-width="7.36" stroke-linecap="round"/>
+<circle cx="118.0" cy="118.4" r="12.88" class="bl"/>
+<circle cx="94.08" cy="171.76" r="11.040000000000001" class="fpro"/>
+<circle cx="141.92000000000002" cy="171.76" r="11.040000000000001" class="fag"/>
+<text x="186" y="172" class="t1" font-size="68" font-weight="700" text-anchor="start">Argora</text>
+<text x="60" y="240" class="t2" font-size="22" font-weight="400" text-anchor="start">Online debate rebuilt on argumentation trees, not outrage.</text>
+<path d="M970 102 V124.0 H820 V146" class="spro" stroke-width="2" fill="none"/>
+<path d="M970 102 V124.0 H1120 V146" class="sag" stroke-width="2" fill="none"/>
+<path d="M820 204 V226.0 H740 V248" class="sag" stroke-width="2" fill="none"/>
+<path d="M820 204 V226.0 H900 V248" class="spro" stroke-width="2" fill="none"/>
+<path d="M1120 204 V226.0 H1120 V248" class="spro" stroke-width="2" fill="none"/>
+<rect x="895" y="44" width="150" height="58" rx="10" class="tbl" stroke-width="1"/>
+<rect x="907" y="55" width="30" height="8" rx="4" class="bl" opacity="0.85"/>
+<rect x="907" y="71" width="120" height="6" rx="3" class="bar"/>
+<rect x="907" y="83" width="88" height="6" rx="3" class="bar"/>
+<rect x="745" y="146" width="150" height="58" rx="10" class="tpro" stroke-width="1"/>
+<rect x="757" y="157" width="30" height="8" rx="4" class="fpro" opacity="0.85"/>
+<rect x="757" y="173" width="120" height="6" rx="3" class="bar"/>
+<rect x="757" y="185" width="88" height="6" rx="3" class="bar"/>
+<rect x="1045" y="146" width="150" height="58" rx="10" class="tag" stroke-width="1"/>
+<rect x="1057" y="157" width="30" height="8" rx="4" class="fag" opacity="0.85"/>
+<rect x="1057" y="173" width="120" height="6" rx="3" class="bar"/>
+<rect x="1057" y="185" width="88" height="6" rx="3" class="bar"/>
+<rect x="665" y="248" width="150" height="58" rx="10" class="tag" stroke-width="1"/>
+<rect x="677" y="259" width="30" height="8" rx="4" class="fag" opacity="0.85"/>
+<rect x="677" y="275" width="120" height="6" rx="3" class="bar"/>
+<rect x="677" y="287" width="88" height="6" rx="3" class="bar"/>
+<rect x="825" y="248" width="150" height="58" rx="10" class="tpro" stroke-width="1"/>
+<rect x="837" y="259" width="30" height="8" rx="4" class="fpro" opacity="0.85"/>
+<rect x="837" y="275" width="120" height="6" rx="3" class="bar"/>
+<rect x="837" y="287" width="88" height="6" rx="3" class="bar"/>
+<rect x="1045" y="248" width="150" height="58" rx="10" class="tpro" stroke-width="1"/>
+<rect x="1057" y="259" width="30" height="8" rx="4" class="fpro" opacity="0.85"/>
+<rect x="1057" y="275" width="120" height="6" rx="3" class="bar"/>
+<rect x="1057" y="287" width="88" height="6" rx="3" class="bar"/>
 </svg>
