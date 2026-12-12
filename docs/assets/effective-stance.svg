@@ -52,7 +52,7 @@
 <text x="718.0" y="237" class="ag" font-size="15" font-weight="600" text-anchor="start">against the thesis</text>
 <line x1="520" y1="256" x2="520" y2="280" class="spro" stroke-width="2"/>
 <rect x="420.0" y="280" width="200" height="50" rx="10" class="tpro" stroke-width="1"/>
-<text x="520" y="311" class="pro mono" font-size="15" font-weight="600" text-anchor="middle">side: for</text>
+<text x="520" y="311" class="pro mono" font-size="15" font-weight="600" text-anchor="middle">side: pro</text>
 <text x="642.0" y="311" class="t3" font-size="14" font-weight="400" text-anchor="start">keep</text>
 <path d="M682.0 306 H708.0" class="ln" stroke-width="1.2" marker-end="url(#arr)" fill="none"/>
 <text x="718.0" y="311" class="ag" font-size="15" font-weight="600" text-anchor="start">against the thesis</text>

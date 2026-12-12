@@ -310,7 +310,7 @@ def stance():
     b = [header("A node's side is local. Its stance toward the thesis is derived.", "Stored sides answer the parent; the synthesis needs each argument's position on the thesis.")]
     cx, w, h = 520, 200, 50
     chain = [("Thesis", "tbl", "bl", None), ("side: against", "tag", "ag", ("flip", "against the thesis", "ag")),
-             ("side: for", "tpro", "pro", ("keep", "against the thesis", "ag")), ("side: against", "tag", "ag", ("flip", "for the thesis", "pro"))]
+             ("side: pro", "tpro", "pro", ("keep", "against the thesis", "ag")), ("side: against", "tag", "ag", ("flip", "for the thesis", "pro"))]
     for i, (label, tint, tc, note) in enumerate(chain):
         y = 132 + i * 74
         if i:
