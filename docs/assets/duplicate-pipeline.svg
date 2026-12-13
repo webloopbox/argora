@@ -49,8 +49,8 @@
 <path d="M319 195.0 H335" class="ln" stroke-width="1.5" marker-end="url(#arr)" fill="none"/>
 <rect x="338" y="136" width="260" height="118" rx="12" class="card" stroke-width="1"/>
 <text x="358" y="172" class="t1" font-size="17" font-weight="600" text-anchor="start">Text becomes a vector</text>
-<text x="358" y="202" class="t2" font-size="14" font-weight="400" text-anchor="start">384 floats, multilingual. If the</text>
-<text x="358" y="222" class="t2" font-size="14" font-weight="400" text-anchor="start">vendor fails, the argument passes.</text>
+<text x="358" y="202" class="t2" font-size="14" font-weight="400" text-anchor="start">One model for every argument.</text>
+<text x="358" y="222" class="t2" font-size="14" font-weight="400" text-anchor="start">If it fails, the argument passes.</text>
 <path d="M601 195.0 H617" class="ln" stroke-width="1.5" marker-end="url(#arr)" fill="none"/>
 <rect x="620" y="136" width="260" height="118" rx="12" class="card" stroke-width="1"/>
 <text x="640" y="172" class="t1" font-size="17" font-weight="600" text-anchor="start">Candidates, in SQL</text>
@@ -67,8 +67,8 @@
 <text x="1044.0" y="286" class="bl" font-size="14" font-weight="600" text-anchor="start">at or above</text>
 <rect x="96" y="336" width="330" height="104" rx="12" class="card" stroke-width="1"/>
 <text x="116" y="372" class="t1" font-size="17" font-weight="600" text-anchor="start">Saved</text>
-<text x="116" y="400" class="t2" font-size="14" font-weight="400" text-anchor="start">Stored as a new argument. Its embedding</text>
-<text x="116" y="420" class="t2" font-size="14" font-weight="400" text-anchor="start">is computed after the response.</text>
+<text x="116" y="400" class="t2" font-size="14" font-weight="400" text-anchor="start">The side check runs, then the argument</text>
+<text x="116" y="420" class="t2" font-size="14" font-weight="400" text-anchor="start">is saved. Its vector is written later.</text>
 <rect x="704" y="336" width="480" height="104" rx="12" class="tbl" stroke-width="1"/>
 <text x="724" y="372" class="t1" font-size="17" font-weight="600" text-anchor="start">The author decides, in a dialog</text>
 <text x="724" y="400" class="t2" font-size="14" font-weight="400" text-anchor="start">Merge: a vote on the existing argument raises its weight.</text>

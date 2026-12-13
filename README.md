@@ -77,14 +77,14 @@ cosineSimilarity(a: number[], b: number[]): number {
 }
 ```
 
-The threshold belongs to the embedding model, not to the subject being debated, so each provider has its own value instead of sharing one global constant. Each value was calibrated by replaying every stored argument as if it were being submitted now, and counting how often the gate reported a match between arguments that are known to be different claims:
+The threshold belongs to the embedding model, not to the subject being debated, so each provider has its own value instead of sharing one global constant. Each value was calibrated on pairs of different arguments that sit on the same side of the same debate, 924 to 994 pairs depending on the model. Such a pair is never a duplicate, because both arguments were accepted as separate claims. Every stored argument was then replayed as if it were being submitted now, and the measurement counted how often the gate still reported a match:
 
-| embedding model                 | dims | non-duplicates (median) | threshold | submissions falsely flagged |
-| ------------------------------- | ---- | ----------------------- | --------- | --------------------------- |
-| `gemini-embedding-001`          | 3072 | 0.618                   | **0.80**  | 6.0%                        |
-| `multilingual-e5-small` (local) | 384  | 0.834                   | **0.91**  | 4.6%                        |
+| embedding model                 | dims | median score of a pair | threshold | submissions falsely flagged |
+| ------------------------------- | ---- | ---------------------- | --------- | --------------------------- |
+| `gemini-embedding-001`          | 3072 | 0.618                  | **0.80**  | 6.0%                        |
+| `multilingual-e5-small` (local) | 384  | 0.834                  | **0.91**  | 4.6%                        |
 
-Gemini scores unrelated arguments around 0.618 and the small local model around 0.834. The local model therefore leaves much less of the range for real duplicates, which is why its threshold is higher.
+The median shows where a pair of different arguments typically lands. Gemini puts it at 0.618 and the local model at 0.834. The local model leaves much less room between ordinary pairs and real duplicates, which is why its threshold is higher.
 
 The thresholds were chosen by the last column, the share of submissions flagged by mistake, and not by how often a single pair of arguments scores too high. The gate compares a new argument with every candidate and keeps the **highest** score. A submission therefore gets many chances to cross the threshold, and it is flagged several times more often than any single pair. These thresholds cannot be swapped: using Gemini's 0.80 with the local model falsely flags all **153 of 153** submissions. Each provider therefore has its own default threshold, and `DUPLICATE_THRESHOLD` only overrides it during testing.
 

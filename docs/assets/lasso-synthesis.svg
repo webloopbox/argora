@@ -72,20 +72,20 @@
 <text x="556" y="390" class="t1" font-size="14" font-weight="600" text-anchor="start">One path</text>
 <text x="556" y="414" class="t2" font-size="13" font-weight="400" text-anchor="start">Summarising the whole debate sends</text>
 <text x="556" y="432" class="t2" font-size="13" font-weight="400" text-anchor="start">every id to the same endpoint.</text>
-<path d="M860 297.0 H908" class="ln" stroke-width="1.5" marker-end="url(#arr)" fill="none"/>
-<rect x="914" y="132" width="270" height="330" rx="12" class="card" stroke-width="1"/>
-<text x="934" y="164" class="t1" font-size="16" font-weight="600" text-anchor="start">Model chosen by the user</text>
-<text x="934" y="192" class="t2" font-size="14" font-weight="400" text-anchor="start">Markdown, in the debate&#x27;s</text>
-<text x="934" y="212" class="t2" font-size="14" font-weight="400" text-anchor="start">own language.</text>
-<rect x="934" y="240" width="230" height="202" rx="10" class="sunk" stroke-width="1"/>
-<text x="950" y="270" class="t1 mono" font-size="13" font-weight="600" text-anchor="start">## What&#x27;s at stake</text>
-<rect x="950" y="280" width="190" height="5" rx="2.5" class="bar"/>
-<rect x="950" y="292" width="140" height="5" rx="2.5" class="bar"/>
-<text x="950" y="318" class="pro mono" font-size="13" font-weight="600" text-anchor="start">## Arguments for</text>
-<rect x="950" y="328" width="190" height="5" rx="2.5" class="bar"/>
-<rect x="950" y="340" width="140" height="5" rx="2.5" class="bar"/>
-<text x="950" y="366" class="ag mono" font-size="13" font-weight="600" text-anchor="start">## Arguments against</text>
-<rect x="950" y="376" width="190" height="5" rx="2.5" class="bar"/>
-<text x="950" y="402" class="t1 mono" font-size="13" font-weight="600" text-anchor="start">## Lines of tension</text>
-<rect x="950" y="412" width="190" height="5" rx="2.5" class="bar"/>
+<path d="M860 297.0 H894" class="ln" stroke-width="1.5" marker-end="url(#arr)" fill="none"/>
+<rect x="900" y="132" width="284" height="330" rx="12" class="card" stroke-width="1"/>
+<text x="920" y="164" class="t1" font-size="16" font-weight="600" text-anchor="start">Model chosen by the user</text>
+<text x="920" y="192" class="t2" font-size="14" font-weight="400" text-anchor="start">Markdown in five sections, in</text>
+<text x="920" y="212" class="t2" font-size="14" font-weight="400" text-anchor="start">the debate&#x27;s own language.</text>
+<rect x="920" y="240" width="244" height="202" rx="10" class="sunk" stroke-width="1"/>
+<text x="936" y="270" class="t1" font-size="13" font-weight="600" text-anchor="start">What&#x27;s at stake</text>
+<rect x="936" y="280" width="190" height="5" rx="2.5" class="bar"/>
+<text x="936" y="304" class="pro" font-size="13" font-weight="600" text-anchor="start">Arguments for</text>
+<rect x="936" y="314" width="190" height="5" rx="2.5" class="bar"/>
+<text x="936" y="338" class="ag" font-size="13" font-weight="600" text-anchor="start">Arguments against</text>
+<rect x="936" y="348" width="190" height="5" rx="2.5" class="bar"/>
+<text x="936" y="372" class="t1" font-size="13" font-weight="600" text-anchor="start">Lines of tension</text>
+<rect x="936" y="382" width="190" height="5" rx="2.5" class="bar"/>
+<text x="936" y="406" class="t1" font-size="13" font-weight="600" text-anchor="start">Common ground / open questions</text>
+<rect x="936" y="416" width="190" height="5" rx="2.5" class="bar"/>
 </svg>

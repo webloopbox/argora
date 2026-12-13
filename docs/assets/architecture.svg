@@ -64,8 +64,8 @@
 <text x="426" y="301" class="t2" font-size="14" font-weight="400" text-anchor="start">class-validator on the shared DTOs</text>
 <text x="426" y="324" class="t2" font-size="14" font-weight="400" text-anchor="start">Soft delete with archivedOn</text>
 <text x="426" y="347" class="t2" font-size="14" font-weight="400" text-anchor="start">Vendor errors mapped to 429 / 503</text>
-<text x="426" y="388" class="t3" font-size="13" font-weight="400" text-anchor="start">Limits per minute: generate 10,</text>
-<text x="426" y="406" class="t3" font-size="13" font-weight="400" text-anchor="start">duplicate check 20, synthesis 5</text>
+<text x="426" y="388" class="t3" font-size="13" font-weight="400" text-anchor="start">Limits per minute: duplicate check 20,</text>
+<text x="426" y="406" class="t3" font-size="13" font-weight="400" text-anchor="start">side check 20, generate 10, synthesis 5</text>
 <rect x="406" y="454" width="330" height="92" rx="12" class="tbl" stroke-width="1"/>
 <text x="426" y="484" class="bl mono" font-size="15" font-weight="600" text-anchor="start">@argora/core</text>
 <text x="426" y="508" class="t1" font-size="14" font-weight="400" text-anchor="start">DTOs, enums, limits, validation</text>
@@ -76,7 +76,7 @@
 <rect x="786" y="132" width="398" height="194" rx="12" class="card" stroke-width="1"/>
 <text x="806" y="162" class="t3" font-size="14" font-weight="400" text-anchor="start">AI layer, strategy pattern</text>
 <text x="806" y="186" class="t1 mono" font-size="14" font-weight="600" text-anchor="start">interface LlmProvider</text>
-<text x="806" y="208" class="t3 mono" font-size="13" font-weight="400" text-anchor="start">generate, synthesize, classifySide</text>
+<text x="806" y="208" class="t3 mono" font-size="12" font-weight="400" text-anchor="start">getModelInfo, generate, synthesize, classifySide</text>
 <rect x="806" y="226" width="174" height="30" rx="7" class="sunk" stroke-width="1"/>
 <text x="818" y="246" class="t2" font-size="13" font-weight="400" text-anchor="start">watsonx.ai, 3 models</text>
 <rect x="990" y="226" width="174" height="30" rx="7" class="sunk" stroke-width="1"/>
@@ -87,10 +87,10 @@
 <text x="1002" y="286" class="t2" font-size="13" font-weight="400" text-anchor="start">Claude, GPT: not wired</text>
 <path d="M742 388 H780" class="ln" stroke-width="1.5" marker-end="url(#arr)" fill="none"/>
 <rect x="786" y="338" width="398" height="112" rx="12" class="card" stroke-width="1"/>
-<text x="806" y="368" class="t3" font-size="14" font-weight="400" text-anchor="start">Embeddings, one active vendor</text>
-<text x="806" y="392" class="t1" font-size="14" font-weight="600" text-anchor="start">multilingual-e5-small, 384 dimensions</text>
-<text x="806" y="416" class="t2" font-size="13" font-weight="400" text-anchor="start">or gemini-embedding-001 or watsonx.</text>
-<text x="806" y="436" class="t2" font-size="13" font-weight="400" text-anchor="start">Switching vendors means re-embedding.</text>
+<text x="806" y="368" class="t3" font-size="14" font-weight="400" text-anchor="start">Embeddings</text>
+<text x="806" y="392" class="t1" font-size="14" font-weight="600" text-anchor="start">One vendor, chosen when the API starts</text>
+<text x="806" y="416" class="t2" font-size="13" font-weight="400" text-anchor="start">A local model runs when no remote vendor</text>
+<text x="806" y="436" class="t2" font-size="13" font-weight="400" text-anchor="start">has credentials. Switching means re-embedding.</text>
 <path d="M742 514 H780" class="ln" stroke-width="1.5" marker-end="url(#arr)" fill="none"/>
 <rect x="786" y="464" width="398" height="96" rx="12" class="card" stroke-width="1"/>
 <text x="806" y="494" class="t3" font-size="14" font-weight="400" text-anchor="start">PostgreSQL 16 + pgvector</text>

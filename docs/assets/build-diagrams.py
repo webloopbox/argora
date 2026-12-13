@@ -169,7 +169,7 @@ def cosine():
     b.append(t(ox - 10, oy - 236, "C  unrelated", "t3", 15, 600, "end"))
     b.append(t(ox + 372, oy + 22, "dimension i", "t3", 13, anchor="end"))
     b.append(t(ox - 12, oy - 282, "dimension j", "t3", 13, anchor="end"))
-    b.append(lines(56, 480, ["384 dimensions, drawn in two. Only the angle between", "the vectors counts, not how long they are."], "t3", 14, 20))
+    b.append(lines(56, 480, ["Hundreds of dimensions, drawn in two. Only the angle", "between the vectors counts, not how long they are."], "t3", 14, 20))
 
     # Formula.
     fx = 600
@@ -178,32 +178,41 @@ def cosine():
     b.append(t(fx + 24, 210, "sim(A, B) = 0.94", "bl", 15, mono=True))
     b.append(t(fx + 220, 210, "sim(A, C) = 0.23", "t3", 15, mono=True))
 
-    # Decision scale: a plain 0..1 axis with the threshold marked.
-    x0, x1, y = fx + 24, fx + 560, 330
+    # Measured scale: per model, where unrelated pairs typically score, where its threshold sits,
+    # and where the example pair A and B from the drawing lands.
+    x0, x1 = fx + 4, fx + 580
     sx = lambda v: x0 + v * (x1 - x0)  # noqa: E731
-    thr = 0.91
-    b.append(t(fx, 278, "Where each pair lands", "t1", 16, 600))
-    b.append(f'<rect x="{x0}" y="{y - 6}" width="{x1 - x0}" height="12" rx="6" class="bar"/>')
-    b.append(f'<rect x="{sx(thr)}" y="{y - 6}" width="{x1 - sx(thr)}" height="12" rx="6" class="zone"/>')
-    for v in (0, 0.25, 0.5, 0.75, 1):
-        b.append(f'<line x1="{sx(v)}" y1="{y + 10}" x2="{sx(v)}" y2="{y + 16}" class="ln" stroke-width="1"/>')
-        b.append(t(sx(v), y + 34, f"{v:.2f}".rstrip("0").rstrip(".") if v not in (0, 1) else f"{v:.0f}", "t3", 13, anchor="middle"))
-    b.append(f'<line x1="{sx(thr)}" y1="{y - 34}" x2="{sx(thr)}" y2="{y + 16}" class="sbl" stroke-width="2"/>')
-    b.append(t(sx(thr) - 8, y - 18, "threshold 0.91", "bl", 14, 600, "end"))
-    b.append(f'<circle cx="{sx(0.23)}" cy="{y}" r="6" class="t3"/>')
-    b.append(t(sx(0.23), y - 18, "C 0.23", "t3", 14, 600, "middle"))
-    b.append(f'<circle cx="{sx(0.94)}" cy="{y}" r="7" class="ink"/>')
-    b.append(t(sx(0.94) + 2, y - 18, "A 0.94", "t1", 14, 600, "start"))
-    b.append(t(fx, y + 62, "0.91 is calibrated for the local multilingual-e5-small model. Gemini embeddings use 0.80.", "t3", 13))
+    ab = 0.94
+    b.append(t(fx, 278, "Each embedding model needs its own threshold", "t1", 16, 600))
+    models = [("multilingual-e5-small, local", 0.834, 0.91), ("gemini-embedding-001", 0.618, 0.80)]
+    for k, (name, median, thr) in enumerate(models):
+        y = 332 + k * 74
+        b.append(t(x0, y - 16, name, "t2", 13, mono=True))
+        b.append(f'<rect x="{x0}" y="{y - 5}" width="{x1 - x0}" height="10" rx="5" class="bar"/>')
+        b.append(f'<rect x="{sx(thr)}" y="{y - 5}" width="{x1 - sx(thr)}" height="10" rx="5" class="zone"/>')
+        b.append(f'<line x1="{sx(thr)}" y1="{y - 12}" x2="{sx(thr)}" y2="{y + 12}" class="sbl" stroke-width="2"/>')
+        b.append(t(sx(thr), y - 16, f"{thr:.2f}", "bl", 13, 600, "middle"))
+        b.append(f'<circle cx="{sx(median)}" cy="{y}" r="6" class="t3"/>')
+        b.append(t(sx(median), y + 24, f"{median:.3f}", "t3", 13, 600, "middle"))
+        b.append(f'<circle cx="{sx(ab)}" cy="{y}" r="6" class="ink"/>')
+        b.append(t(sx(ab), y + 24, f"{ab:.2f}", "t1", 13, 600, "middle"))
+    # Legend: one marker per mark used on the scales.
+    ly = 458
+    b.append(f'<circle cx="{fx + 6}" cy="{ly - 4}" r="5" class="t3"/>')
+    b.append(t(fx + 18, ly, "Median score of two different arguments on the same side of one debate", "t3", 13))
+    b.append(f'<circle cx="{fx + 6}" cy="{ly + 18}" r="5" class="ink"/>')
+    b.append(t(fx + 18, ly + 22, "sim(A, B)", "t3", 13))
+    b.append(f'<line x1="{fx + 120}" y1="{ly + 11}" x2="{fx + 120}" y2="{ly + 25}" class="sbl" stroke-width="2"/>')
+    b.append(t(fx + 130, ly + 22, "Threshold: at or above it, a duplicate is detected", "t3", 13))
 
     # Outcomes.
-    b.append(rect(fx, 420, 284, 96))
-    b.append(t(fx + 20, 450, "Below the threshold", "t1", 16, 600))
-    b.append(lines(fx + 20, 476, ["Saved as a new node: the graph", "gains a genuinely new claim."], "t2", 14, 20))
-    b.append(rect(fx + 300, 420, 284, 96, "tbl"))
-    b.append(t(fx + 320, 450, "At or above it", "t1", 16, 600))
-    b.append(lines(fx + 320, 476, ["The author votes for the existing", "argument or publishes a nuance."], "t2", 14, 20))
-    svg("cosine-similarity", 550, "Cosine similarity between two argument embeddings and the duplicate threshold that separates a restatement from a distinct claim", "\n".join(b))
+    b.append(rect(fx, 508, 284, 96))
+    b.append(t(fx + 20, 538, "Below the threshold", "t1", 16, 600))
+    b.append(lines(fx + 20, 564, ["Saved as a new node: the graph", "gains a genuinely new claim."], "t2", 14, 20))
+    b.append(rect(fx + 300, 508, 284, 96, "tbl"))
+    b.append(t(fx + 320, 538, "At or above it", "t1", 16, 600))
+    b.append(lines(fx + 320, 564, ["The author votes for the existing", "argument or publishes a nuance."], "t2", 14, 20))
+    svg("cosine-similarity", 642, "Cosine similarity between two argument embeddings and the duplicate threshold that separates a restatement from a distinct claim", "\n".join(b))
 
 
 # --- duplicate pipeline ---------------------------------------------------------------------
@@ -213,7 +222,7 @@ def pipeline():
     b = [header("No argument reaches the graph twice", "A mandatory gate runs before every insert. Nothing is decided for the author.")]
     steps = [
         ("The author submits", ["POST /ai/arguments/", "check-duplicate"], True),
-        ("Text becomes a vector", ["384 floats, multilingual. If the", "vendor fails, the argument passes."], False),
+        ("Text becomes a vector", ["One model for every argument.", "If it fails, the argument passes."], False),
         ("Candidates, in SQL", ["Same debate, same side,", "the parent excluded."], False),
         ("Closest match", ["The best score is compared with", "the provider's own threshold."], False),
     ]
@@ -234,7 +243,7 @@ def pipeline():
     oy = y + h + 82
     b.append(rect(x + 40, oy, 330, 104))
     b.append(t(x + 60, oy + 36, "Saved", "t1", 17, 600))
-    b.append(lines(x + 60, oy + 64, ["Stored as a new argument. Its embedding", "is computed after the response."], "t2", 14, 20))
+    b.append(lines(x + 60, oy + 64, ["The side check runs, then the argument", "is saved. Its vector is written later."], "t2", 14, 20))
     b.append(rect(W - 56 - 480, oy, 480, 104, "tbl"))
     b.append(t(W - 56 - 460, oy + 36, "The author decides, in a dialog", "t1", 17, 600))
     b.append(lines(W - 56 - 460, oy + 64, ["Merge: a vote on the existing argument raises its weight.", "Nuance: publish it, because it adds something new."], "t2", 14, 20))
@@ -288,18 +297,17 @@ def lasso():
     b.append(lines(556, y0 + 282, ["Summarising the whole debate sends", "every id to the same endpoint."], "t2", 13, 18))
 
     # Model.
-    b.append(path(f"M860 {y0 + h / 2} H908", "ln", 1.5))
-    b.append(rect(914, y0, 270, h))
-    b.append(t(934, y0 + 32, "Model chosen by the user", "t1", 16, 600))
-    b.append(lines(934, y0 + 60, ["Markdown, in the debate's", "own language."], "t2", 14, 20))
-    b.append(rect(934, y0 + 108, 230, 202, "sunk", 10))
+    b.append(path(f"M860 {y0 + h / 2} H894", "ln", 1.5))
+    b.append(rect(900, y0, 284, h))
+    b.append(t(920, y0 + 32, "Model chosen by the user", "t1", 16, 600))
+    b.append(lines(920, y0 + 60, ["Markdown in five sections, in", "the debate's own language."], "t2", 14, 20))
+    b.append(rect(920, y0 + 108, 244, 202, "sunk", 10))
     yy = y0 + 138
-    for head, n in (("What's at stake", 2), ("Arguments for", 2), ("Arguments against", 1), ("Lines of tension", 1)):
+    for head in ("What's at stake", "Arguments for", "Arguments against", "Lines of tension", "Common ground / open questions"):
         cls = {"Arguments for": "pro", "Arguments against": "ag"}.get(head, "t1")
-        b.append(t(950, yy, f"## {head}", cls, 13, 600, mono=True))
-        for k in range(n):
-            b.append(f'<rect x="950" y="{yy + 10 + k * 12}" width="{190 - 50 * k}" height="5" rx="2.5" class="bar"/>')
-        yy += 24 + n * 12
+        b.append(t(936, yy, head, cls, 13, 600))
+        b.append(f'<rect x="936" y="{yy + 10}" width="190" height="5" rx="2.5" class="bar"/>')
+        yy += 34
     svg("lasso-synthesis", 490, "A freehand lasso maps canvas coordinates to argument ids, which the API turns into a subgraph carrying the data the model needs", "\n".join(b))
 
 
@@ -356,8 +364,8 @@ def architecture():
     b.append(rect(426, y0 + 76, 290, 40, "tbl", 8))
     b.append(t(442, y0 + 101, "VisibilityGuard → req.debate", "bl", 14, 600, mono=True))
     b.append(lines(426, y0 + 146, ["JWT auth, per-route throttling", "class-validator on the shared DTOs", "Soft delete with archivedOn", "Vendor errors mapped to 429 / 503"], "t2", 14, 23))
-    b.append(t(426, y0 + 256, "Limits per minute: generate 10,", "t3", 13))
-    b.append(t(426, y0 + 274, "duplicate check 20, synthesis 5", "t3", 13))
+    b.append(t(426, y0 + 256, "Limits per minute: duplicate check 20,", "t3", 13))
+    b.append(t(426, y0 + 274, "side check 20, generate 10, synthesis 5", "t3", 13))
 
     b.append(rect(406, y0 + 322, 330, 92, "tbl"))
     b.append(t(426, y0 + 352, "@argora/core", "bl", 15, 600, mono=True))
@@ -370,7 +378,7 @@ def architecture():
     for i, (label, head, rows) in enumerate(
         [
             ("AI layer, strategy pattern", "interface LlmProvider", ["watsonx.ai, 3 models", "together.ai, 4 models", "Gemini", "Claude, GPT: not wired"]),
-            ("Embeddings, one active vendor", "multilingual-e5-small, 384 dimensions", ["or gemini-embedding-001 or watsonx.", "Switching vendors means re-embedding."]),
+            ("Embeddings", "One vendor, chosen when the API starts", ["A local model runs when no remote vendor", "has credentials. Switching means re-embedding."]),
             ("PostgreSQL 16 + pgvector", "Archive-only: rows are never deleted", ["partial unique indexes, embeddings as JSONB"]),
         ]
     ):
@@ -381,7 +389,7 @@ def architecture():
         b.append(t(rx + 20, hy + 30, label, "t3", 14))
         b.append(t(rx + 20, hy + 54, head, "t1", 14, 600, mono=i == 0))
         if i == 0:
-            b.append(t(rx + 20, hy + 76, "generate, synthesize, classifySide", "t3", 13, mono=True))
+            b.append(t(rx + 20, hy + 76, "getModelInfo, generate, synthesize, classifySide", "t3", 12, mono=True))
             for k, chip in enumerate(rows):
                 cxp, cyp = rx + 20 + (k % 2) * 184, hy + 94 + (k // 2) * 40
                 b.append(rect(cxp, cyp, 174, 30, "sunk", 7))
@@ -389,9 +397,6 @@ def architecture():
         else:
             b.append(lines(rx + 20, hy + 78, rows, "t2", 13, 20))
     svg("architecture", 600, "System architecture: React client, NestJS API, PostgreSQL, pluggable LLM and embedding layers", "\n".join(b))
-
-
-# --- AI-assisted engineering ---------------------------------------------------------------
 
 
 if __name__ == "__main__":
