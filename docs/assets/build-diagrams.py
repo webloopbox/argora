@@ -394,42 +394,7 @@ def architecture():
 # --- AI-assisted engineering ---------------------------------------------------------------
 
 
-def workflow():
-    b = [header("The architecture is written down, not remembered", "Rules live next to the code they govern, and every change is checked against them.")]
-    y0, h, w = 132, 262, 352
-    cols = [56, 444, 832]
-    b.append(rect(cols[0], y0, w, h))
-    b.append(t(cols[0] + 20, y0 + 32, "Where the rules live", "t1", 17, 600))
-    b.append(t(cols[0] + 20, y0 + 56, "Four CLAUDE.md files", "t2", 14))
-    for k, (p, d) in enumerate([("/", "domain and guardrails"), ("apps/api/", "strategy, guards, SQL"), ("apps/web/", "i18n, visual coding"), ("packages/core/", "contract ownership")]):
-        yy = y0 + 92 + k * 26
-        b.append(t(cols[0] + 20, yy, p, "t1", 13, mono=True))
-        b.append(t(cols[0] + 150, yy, d, "t2", 14))
-    b.append(t(cols[0] + 20, y0 + 222, "Load-bearing rules cite the", "t3", 13))
-    b.append(t(cols[0] + 20, y0 + 240, "measurement behind them.", "t3", 13))
-
-    b.append(rect(cols[1], y0, w, h))
-    b.append(t(cols[1] + 20, y0 + 32, "What they protect", "t1", 17, 600))
-    rows = ["one DTO package, no copies", "one guard owns debate access", "one synthesis endpoint", "every string in the pl / en dictionary", "prompts written in both languages", "green, red and orange reserved", "archive, never DELETE"]
-    for k, r in enumerate(rows):
-        yy = y0 + 64 + k * 26
-        b.append(f'<circle cx="{cols[1] + 24}" cy="{yy - 5}" r="2.5" class="t3"/>')
-        b.append(t(cols[1] + 36, yy, r, "t2", 14))
-
-    b.append(rect(cols[2], y0, w, h))
-    b.append(t(cols[2] + 20, y0 + 32, "How changes are proven", "t1", 17, 600))
-    b.append(lines(cols[2] + 20, y0 + 64, ["tsc and eslint, zero findings", "Playwright smoke specs", "CI: build, typecheck, lint", "evaluation scripts for the AI features", "WF1 to WF12 against the live API"], "t2", 14, 26))
-    b.append(t(cols[2] + 20, y0 + 222, "Thresholds come from replaying every", "t3", 13))
-    b.append(t(cols[2] + 20, y0 + 240, "stored argument, not from feel.", "t3", 13))
-
-    for a, c in ((cols[0] + w, cols[1]), (cols[1] + w, cols[2])):
-        b.append(path(f"M{a + 4} {y0 + h / 2} H{c - 4}", "ln", 1.5))
-    b.append(path(f"M{cols[2] + w / 2} {y0 + h + 6} V{y0 + h + 40} H{cols[0] + w / 2} V{y0 + h + 10}", "sbl", 1.6, marker="arrb", dash="6 5"))
-    b.append(t(W / 2, y0 + h + 32, "what the work uncovers updates the rules", "bl", 14, 600, "middle"))
-    svg("ai-workflow", 450, "CLAUDE.md files as machine-readable constraints, the invariants they protect, and how changes are proven", "\n".join(b))
-
-
 if __name__ == "__main__":
-    for build in (hero, cosine, pipeline, lasso, stance, architecture, workflow):
+    for build in (hero, cosine, pipeline, lasso, stance, architecture):
         build()
     print("wrote", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))

@@ -14,7 +14,7 @@
   <a href="https://youtu.be/5mUwM-8Z3Ak"><b>Video walkthrough</b></a> &nbsp;·&nbsp;
   <a href="#how-the-ai-works"><b>How the AI works</b></a> &nbsp;·&nbsp;
   <a href="#architecture"><b>Architecture</b></a> &nbsp;·&nbsp;
-  <a href="#architecture-constraints"><b>Architecture constraints</b></a> &nbsp;·&nbsp;
+  <a href="#how-the-ai-features-are-measured"><b>How it is measured</b></a> &nbsp;·&nbsp;
   <a href="#run-it-locally"><b>Run it locally</b></a>
 </p>
 
@@ -88,7 +88,7 @@ Gemini scores unrelated arguments around 0.618 and the small local model around 
 
 The thresholds were chosen by the last column, the share of submissions flagged by mistake, and not by how often a single pair of arguments scores too high. The gate compares a new argument with every candidate and keeps the **highest** score. A submission therefore gets many chances to cross the threshold, and it is flagged several times more often than any single pair. These thresholds cannot be swapped: using Gemini's 0.80 with the local model falsely flags all **153 of 153** submissions. Each provider therefore has its own default threshold, and `DUPLICATE_THRESHOLD` only overrides it during testing.
 
-The local model is what keeps the gate working after a fresh clone with an empty `.env`: it runs inside the API process through ONNX Runtime and needs no API key. `scripts/eval-duplicate-detection.mjs` re-runs the evaluation on the labelled set and reports both models.
+When no remote embedding vendor has credentials, the API uses the local model. It runs inside the API process through ONNX Runtime, so duplicate detection works right after a fresh clone. The model is chosen once, when the API starts. If the configured vendor fails during a request, the API does not switch to the local model, because its vectors cannot be compared with the ones already stored. The argument is then saved without the check.
 
 <p align="center">
   <img src="docs/assets/duplicate-pipeline.svg" alt="Duplicate detection pipeline: submit, embed, narrow candidates, compare, human gate" width="100%">
@@ -137,7 +137,7 @@ A node's stored `side` says whether it agrees with its **immediate parent**, not
 | ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Contracts are defined in `@argora/core`**             | Every DTO, enum and limit is declared once and imported by both sides. The minimum and maximum argument lengths are exported constants, so the form check, the server validator and the error message cannot disagree.                                                                              |
 | **One `VisibilityGuard` for every debate-scoped route** | It resolves the debate from the route parameter, from an `:argumentId`, or from the request body, then attaches that row to the request. Services read `req.debate` instead of loading the debate and checking access again, because a rule written in two places eventually disagrees with itself. |
-| **Provider-agnostic AI layer**                          | One `LlmProvider` interface, one class per vendor. The registry creates a provider for every vendor the environment has credentials for. With no credentials the registry stays empty, the API still starts, and the AI features are simply unavailable.                                                                |
+| **Provider-agnostic AI layer**                          | One `LlmProvider` interface, one class per vendor. The registry creates a provider for every vendor the environment has credentials for. With no credentials the registry stays empty, the API still starts, and the AI features are simply unavailable.                                            |
 | **One active embedding vendor**                         | Vectors from different models cannot be compared, so the vendor is chosen once for the whole process rather than per request. Switching vendors means re-computing every stored embedding, and there is a script for that.                                                                          |
 | **Archive, never delete**                               | Every table has an `archivedOn` column. Reads go through one `activeWhere` helper, and archiving a row also archives its children inside a single transaction. The full history stays available for analysis.                                                                                       |
 | **Two partial unique indexes**                          | "One pending invitation per pair" and "one active vote per pair" are conditional constraints. A TypeORM `@Unique` cannot include a `WHERE` clause, so both are declared as partial unique `@Index` definitions on their entities and the database enforces them.                                    |
@@ -147,15 +147,17 @@ A node's stored `side` says whether it agrees with its **immediate parent**, not
 
 ---
 
-## Architecture constraints
+## How the AI features are measured
 
-<p align="center">
-  <img src="docs/assets/ai-workflow.svg" alt="CLAUDE.md files as machine-readable constraints, the invariants they protect, and how changes are proven" width="100%">
-</p>
+Each AI feature has a script that measures it on the seeded debates. A script picks its material by a fixed rule, so a second run measures the same points.
 
-Four `CLAUDE.md` files act as a machine-readable architecture document: the root one holds the domain rules, and each workspace adds its own.
-
-The codebase contains exactly one deliberate duplication: a sentiment constant copied to the client for optimistic UI. Both copies are marked with a comment.
+| Feature                   | What the script measures                                                                                                                                                                                        | Script                                                                 |
+| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Duplicate gate            | False flags per submission across a sweep of thresholds, compared with a word-overlap baseline. The threshold table above comes from this script.                                                               | [`eval-duplicate-detection.mjs`](scripts/eval-duplicate-detection.mjs) |
+| Lasso synthesis           | How much of the selected branch the summary covers, and which sentences have no support in the debate. A person confirms or corrects each match in a [review sheet](scripts/eval-subgraph-synthesis-review.md). | [`eval-subgraph-synthesis.mjs`](scripts/eval-subgraph-synthesis.mjs)   |
+| Generation and side check | Language models compared on drafting a premise and on classifying its side.                                                                                                                                     | [`eval-model-comparison.mjs`](scripts/eval-model-comparison.mjs)       |
+| Latency and cost          | Time and price per call, as the median of nine calls for each model and task.                                                                                                                                   | [`eval-latency-cost.mjs`](scripts/eval-latency-cost.mjs)               |
+| Requirements WF1 to WF12  | Each functional requirement, checked over the live HTTP API. Rules that live in the visual layer are reported as out of scope, not as passed.                                                                   | [`verify-requirements.mjs`](scripts/verify-requirements.mjs)           |
 
 ---
 
