@@ -26,7 +26,7 @@ A comment thread is a **timeline**. It rewards whoever posts most often and most
 
 Argora replaces the timeline with a **tree**. Every claim is attached to the claim it answers, so the shape of the discussion means something: a deep branch shows where the disagreement is sharpest, and an objection with no replies is one that nobody has answered yet. Three AI features are built on that structure: semantic de-duplication, synthesis of a selected region, and context-aware generation.
 
-> Built as the practical part of an MSc thesis, and presented at the **IBM Innovation Project - Country Challenge 2026**. <br>A [video walkthrough](https://youtu.be/5mUwM-8Z3Ak) shows the running application end to end.
+> Built as the practical part of an MSc thesis. Awarded **2nd place and the AI Implementation Mastery Distinction** at the **IBM Innovation Project - Country Challenge 2026**. <br>A [video walkthrough](https://youtu.be/5mUwM-8Z3Ak) shows the running application end to end.
 
 ---
 
